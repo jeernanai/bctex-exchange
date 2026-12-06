@@ -3,152 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>สมัครสมาชิก / เข้าสู่ระบบ | BCTEX exchange</title>
+  <title>BCTEX exchange - Register</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Prompt', sans-serif;
       background-color: #070709;
-      color: #F4F4F5;
-    }
-    .luxury-card {
-      background: linear-gradient(145deg, #111115 0%, #0A0A0D 100%);
-      border: 1px solid rgba(220, 38, 38, 0.25);
+      color: #f9fafb;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
-
-  <!-- แถบเมนูด้านบน -->
-  <header class="sticky top-0 z-50 bg-[#09090B]/95 backdrop-blur border-b border-red-950/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2 shrink-0">
-        <img src="logo.png" alt="BCTEX exchange" class="h-10 w-auto object-contain" />
+<body class="min-h-screen bg-[#070709] text-gray-100 flex flex-col">
+  <header class="sticky top-0 z-30 border-b border-red-950/70 bg-[#070709]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <a href="index.html" class="inline-flex flex-col leading-none select-none shrink-0">
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          BC<span class="text-[#DC2626]">TEX</span>
+        </span>
+        <span class="text-[11px] font-medium tracking-[0.2em] uppercase text-red-400 mt-0.5">
+          exchange
+        </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="index.html" class="text-zinc-300 hover:text-red-400 transition">หน้าแรก</a>
-        <a href="trade.html" class="text-zinc-300 hover:text-red-400 transition">กระดานเทรด Spot</a>
-        <a href="wallet.html" class="text-zinc-300 hover:text-red-400 transition">กระเป๋าเงิน</a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium">
+        <a href="index.html" data-i18n="navHome" class="text-gray-300 hover:text-white transition">หน้าแรก</a>
+        <a href="trade.html" data-i18n="navTrade" class="text-gray-300 hover:text-white transition">กระดานเทรด Spot</a>
+        <a href="wallet.html" data-i18n="navWallet" class="text-gray-300 hover:text-white transition">กระเป๋าเงิน</a>
+        <a href="register.html" data-i18n="navRegister" class="text-[#DC2626] font-semibold">สมัครสมาชิก</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="trade.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm bg-zinc-900 border border-zinc-800 text-zinc-200 hover:border-red-600/50 transition">
-          กระดานเทรด
-        </a>
-        <a href="index.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition">
-          หน้าแรก
-        </a>
+      <div class="flex items-center rounded-lg border border-red-900/70 bg-[#12090b] p-0.5 text-xs font-semibold shrink-0">
+        <button type="button" id="btn-th" onclick="setLang('th')" class="rounded-md bg-[#DC2626] px-2.5 py-1 text-white">TH</button>
+        <button type="button" id="btn-en" onclick="setLang('en')" class="rounded-md px-2.5 py-1 text-gray-300 hover:text-white">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-md mx-auto px-4 py-12 w-full">
-    <div class="luxury-card rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
-      <div class="text-center space-y-2">
-        <img src="logo.png" alt="BCTEX exchange" class="h-12 w-auto mx-auto object-contain" />
-        <h1 id="form-title" class="text-xl sm:text-2xl font-bold text-white pt-2">สร้างบัญชี BCTEX exchange</h1>
-        <p id="form-subtitle" class="text-xs sm:text-sm text-zinc-400">เทรด 20 เหรียญหลักราคาเรียลไทม์ ค่าธรรมเนียม 0.35%</p>
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md rounded-2xl border border-red-950/80 bg-[#11080a] p-6 sm:p-8 space-y-6">
+      <div class="space-y-1">
+        <h1 data-i18n="formTitle" class="text-2xl font-extrabold text-white">สร้างบัญชี BCTEX exchange</h1>
+        <p data-i18n="formSubtitle" class="text-xs sm:text-sm text-gray-400">กรอกข้อมูลเพื่อเริ่มใช้งานกระดานเทรดและกระเป๋าเงิน</p>
       </div>
 
-      <!-- ปุ่มสลับโหมด สมัครสมาชิก / เข้าสู่ระบบ -->
-      <div class="grid grid-cols-2 bg-zinc-950 p-1 rounded-xl border border-zinc-800 text-xs sm:text-sm">
-        <button id="tab-register" onclick="switchMode('register')" class="py-2 rounded-lg font-medium bg-red-600 text-white transition">
+      <form onsubmit="handleRegister(event)" class="space-y-4">
+        <div>
+          <label for="reg-email" data-i18n="lblEmail" class="block text-xs font-medium text-gray-300 mb-1.5">อีเมล</label>
+          <input id="reg-email" type="email" required placeholder="name@example.com" class="w-full rounded-xl border border-red-900/70 bg-[#090405] px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#DC2626] focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="reg-password" data-i18n="lblPassword" class="block text-xs font-medium text-gray-300 mb-1.5">รหัสผ่าน</label>
+          <input id="reg-password" type="password" minlength="8" required placeholder="••••••••" class="w-full rounded-xl border border-red-900/70 bg-[#090405] px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#DC2626] focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="reg-confirm" data-i18n="lblConfirm" class="block text-xs font-medium text-gray-300 mb-1.5">ยืนยันรหัสผ่าน</label>
+          <input id="reg-confirm" type="password" minlength="8" required placeholder="••••••••" class="w-full rounded-xl border border-red-900/70 bg-[#090405] px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-[#DC2626] focus:outline-none" />
+        </div>
+
+        <label class="flex items-start gap-2.5 pt-1 text-xs text-gray-400 cursor-pointer">
+          <input id="reg-agree" type="checkbox" required class="mt-0.5 rounded border-red-900 bg-[#090405] text-[#DC2626] focus:ring-0" />
+          <span data-i18n="lblAgree">ฉันยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ BCTEX exchange</span>
+        </label>
+
+        <button type="submit" data-i18n="btnSubmit" class="w-full rounded-xl bg-[#DC2626] py-3 text-sm font-bold text-white hover:bg-red-500 transition">
           สมัครสมาชิก
         </button>
-        <button id="tab-login" onclick="switchMode('login')" class="py-2 rounded-lg font-medium text-zinc-400 hover:text-white transition">
-          เข้าสู่ระบบ
-        </button>
-      </div>
-
-      <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4 text-sm">
-        <div id="name-field">
-          <label class="text-xs text-zinc-400">ชื่อ-นามสกุล หรือ ชื่อผู้ใช้งาน</label>
-          <input id="input-name" type="text" placeholder="ระบุชื่อผู้ใช้งาน"
-            class="mt-1 w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white outline-none" />
-        </div>
-
-        <div>
-          <label class="text-xs text-zinc-400">อีเมล</label>
-          <input id="input-email" type="email" required placeholder="name@example.com"
-            class="mt-1 w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white outline-none" />
-        </div>
-
-        <div>
-          <label class="text-xs text-zinc-400">รหัสผ่าน</label>
-          <input id="input-password" type="password" required minlength="6" placeholder="อย่างน้อย 6 ตัวอักษร"
-            class="mt-1 w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white outline-none" />
-        </div>
-
-        <div id="referral-field">
-          <label class="text-xs text-zinc-400">รหัสแนะนำ (ถ้ามี)</label>
-          <input type="text" placeholder="ไม่บังคับ"
-            class="mt-1 w-full bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2.5 text-white outline-none" />
-        </div>
-
-        <div id="status-msg" class="hidden rounded-xl p-3 text-xs bg-emerald-950/60 border border-emerald-700/50 text-emerald-300"></div>
-
-        <button id="submit-btn" type="submit"
-          class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold transition">
-          สมัครสมาชิกทันที
-        </button>
       </form>
+
+      <p id="reg-status" class="text-xs text-center min-h-[1rem] text-emerald-400"></p>
+
+      <div class="border-t border-red-950/60 pt-4 flex items-center justify-between text-xs text-gray-400">
+        <a href="index.html" data-i18n="backHome" class="hover:text-white transition">← กลับหน้าแรก</a>
+        <a href="trade.html" data-i18n="goTrade" class="text-red-400 hover:text-red-300 font-semibold transition">ไปหน้าเทรด →</a>
+      </div>
     </div>
   </main>
 
-  <footer class="border-t border-zinc-900 bg-[#09090B] py-4 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
-      <div>&copy; 2026 BCTEX exchange • ความปลอดภัยมาตรฐานสากล</div>
-      <div class="flex items-center gap-5">
-        <a href="index.html" class="hover:text-zinc-300">หน้าแรก</a>
-        <a href="trade.html" class="hover:text-zinc-300">กระดานเทรด</a>
-        <a href="register.html" class="text-red-500 font-medium">สมัครสมาชิก</a>
-        <a href="wallet.html" class="hover:text-zinc-300">กระเป๋าเงิน</a>
-      </div>
-    </div>
-  </footer>
-
   <script>
-    let mode = 'register';
+    const I18N = {
+      th: {
+        navHome: 'หน้าแรก',
+        navTrade: 'กระดานเทรด Spot',
+        navWallet: 'กระเป๋าเงิน',
+        navRegister: 'สมัครสมาชิก',
+        formTitle: 'สร้างบัญชี BCTEX exchange',
+        formSubtitle: 'กรอกข้อมูลเพื่อเริ่มใช้งานกระดานเทรดและกระเป๋าเงิน',
+        lblEmail: 'อีเมล',
+        lblPassword: 'รหัสผ่าน',
+        lblConfirm: 'ยืนยันรหัสผ่าน',
+        lblAgree: 'ฉันยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัวของ BCTEX exchange',
+        btnSubmit: 'สมัครสมาชิก',
+        backHome: '← กลับหน้าแรก',
+        goTrade: 'ไปหน้าเทรด →',
+        mismatch: 'รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน',
+        success: (email) => `บันทึกข้อมูลสมัครสมาชิกสำหรับ ${email} เรียบร้อยแล้ว`
+      },
+      en: {
+        navHome: 'Home',
+        navTrade: 'Spot Trade',
+        navWallet: 'Wallet',
+        navRegister: 'Sign Up',
+        formTitle: 'Create BCTEX exchange Account',
+        formSubtitle: 'Enter your details to access Spot trading and your wallet.',
+        lblEmail: 'Email',
+        lblPassword: 'Password',
+        lblConfirm: 'Confirm Password',
+        lblAgree: 'I agree to the Terms of Service and Privacy Policy of BCTEX exchange.',
+        btnSubmit: 'Create Account',
+        backHome: '← Back to Home',
+        goTrade: 'Go to Trade →',
+        mismatch: 'Passwords do not match.',
+        success: (email) => `Registration details saved for ${email}.`
+      }
+    };
 
-    function switchMode(newMode) {
-      mode = newMode;
-      const isReg = mode === 'register';
+    let currentLang = localStorage.getItem('bctex_lang') || 'th';
 
-      document.getElementById('tab-register').className = isReg
-        ? 'py-2 rounded-lg font-medium bg-red-600 text-white transition'
-        : 'py-2 rounded-lg font-medium text-zinc-400 hover:text-white transition';
+    function applyLang() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
 
-      document.getElementById('tab-login').className = !isReg
-        ? 'py-2 rounded-lg font-medium bg-red-600 text-white transition'
-        : 'py-2 rounded-lg font-medium text-zinc-400 hover:text-white transition';
-
-      document.getElementById('form-title').textContent = isReg
-        ? 'สร้างบัญชี BCTEX exchange'
-        : 'เข้าสู่ระบบ BCTEX exchange';
-
-      document.getElementById('name-field').classList.toggle('hidden', !isReg);
-      document.getElementById('referral-field').classList.toggle('hidden', !isReg);
-      document.getElementById('submit-btn').textContent = isReg ? 'สมัครสมาชิกทันที' : 'เข้าสู่ระบบ';
-      document.getElementById('status-msg').classList.add('hidden');
+      document.getElementById('btn-th').className = currentLang === 'th'
+        ? 'rounded-md bg-[#DC2626] px-2.5 py-1 text-white'
+        : 'rounded-md px-2.5 py-1 text-gray-300 hover:text-white';
+      document.getElementById('btn-en').className = currentLang === 'en'
+        ? 'rounded-md bg-[#DC2626] px-2.5 py-1 text-white'
+        : 'rounded-md px-2.5 py-1 text-gray-300 hover:text-white';
     }
 
-    function handleAuth(e) {
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('bctex_lang', lang);
+      applyLang();
+    }
+
+    function handleRegister(e) {
       e.preventDefault();
-      const email = document.getElementById('input-email').value.trim();
-      const msg = document.getElementById('status-msg');
-      localStorage.setItem('bctex_user_email', email);
+      const t = I18N[currentLang];
+      const statusEl = document.getElementById('reg-status');
+      const email = document.getElementById('reg-email').value.trim();
+      const pass = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
 
-      msg.textContent = mode === 'register'
-        ? 'สมัครสมาชิกสำเร็จ! กำลังพาไปที่กระดานเทรด...'
-        : 'เข้าสู่ระบบสำเร็จ! กำลังพาไปที่กระดานเทรด...';
-      msg.classList.remove('hidden');
+      if (pass !== confirm) {
+        statusEl.className = 'text-xs text-center min-h-[1rem] text-red-400';
+        statusEl.textContent = t.mismatch;
+        return;
+      }
 
-      setTimeout(() => {
-        window.location.href = 'trade.html';
-      }, 1000);
+      statusEl.className = 'text-xs text-center min-h-[1rem] text-emerald-400';
+      statusEl.textContent = t.success(email);
     }
+
+    applyLang();
   </script>
 </body>
 </html>
