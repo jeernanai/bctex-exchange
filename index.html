@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BCTEX exchange | ศูนย์ซื้อขายสินทรัพย์ดิจิทัล</title>
+  <title>BCTEX exchange | กระดานเทรดสินทรัพย์ดิจิทัล</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -16,123 +16,100 @@
       background: linear-gradient(145deg, #111115 0%, #0A0A0D 100%);
       border: 1px solid rgba(220, 38, 38, 0.25);
     }
-    .red-glow {
-      box-shadow: 0 0 25px rgba(220, 38, 38, 0.2);
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
 
-  <!-- แถบเมนูด้านบน (Navbar) -->
+  <!-- แถบเมนูด้านบน -->
   <header class="sticky top-0 z-50 bg-[#09090B]/95 backdrop-blur border-b border-red-950/60">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <!-- โลโก้ BCTEX exchange -->
-      <a href="index.html" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-full border-2 border-red-600 flex items-center justify-center bg-red-950/30">
-          <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
-          </svg>
-        </div>
-        <div class="leading-none">
-          <span class="text-xl font-bold tracking-wider text-red-600">BCTEX</span>
-          <span class="block text-[11px] tracking-[0.22em] text-zinc-400">exchange</span>
-        </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <img src="logo.png" alt="BCTEX exchange" class="h-10 w-auto object-contain" />
       </a>
 
-      <!-- เมนูนำทาง 4 หน้า -->
       <nav class="hidden md:flex items-center gap-6 text-sm">
         <a href="index.html" class="text-red-500 font-medium">หน้าแรก</a>
         <a href="trade.html" class="text-zinc-300 hover:text-red-400 transition">กระดานเทรด Spot</a>
         <a href="wallet.html" class="text-zinc-300 hover:text-red-400 transition">กระเป๋าเงิน</a>
       </nav>
 
-      <!-- ปุ่มเข้าสู่ระบบ / สมัครสมาชิก -->
       <div class="flex items-center gap-2">
-        <a href="register.html" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition red-glow">
-          สมัครด้วยอีเมล
+        <a href="trade.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm bg-zinc-900 border border-zinc-800 text-zinc-200 hover:border-red-600/50 transition">
+          เริ่มเทรด
+        </a>
+        <a href="register.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition">
+          สมัคร/ล็อกอิน
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ส่วนเนื้อหาหลัก (Hero Section) -->
-  <main class="max-w-6xl mx-auto px-4 py-10 sm:py-16 w-full space-y-12">
-    
-    <section class="text-center max-w-3xl mx-auto space-y-5">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/40 border border-red-800/50 text-xs text-red-400">
-        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-        สภาพคล่องอัตโนมัติ 24 ชั่วโมง • ค่าธรรมเนียมมาตรฐาน 0.35%
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-8">
+
+    <!-- ส่วนหัวต้อนรับ -->
+    <section class="luxury-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/50 border border-red-700/40 text-xs text-red-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          เชื่อมต่อราคาจริง Binance Global • ค่าธรรมเนียม 0.35%
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold leading-tight text-white">
+          ซื้อขาย 20 เหรียญหลักเรียลไทม์บน <span class="text-red-500">BCTEX exchange</span>
+        </h1>
+        <p class="text-sm sm:text-base text-zinc-400">
+          ดูราคาตลาดสด กราฟแท่งเทียน และส่งคำสั่งซื้อขายได้ทันที พร้อมระบบสภาพคล่องฝั่งหลังบ้านที่ทำงานต่อเนื่อง 24 ชั่วโมง
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="trade.html" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
+            ไปที่กระดานเทรด Spot
+          </a>
+          <a href="wallet.html" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-sm font-medium transition">
+            ตรวจสอบกระเป๋าเงิน
+          </a>
+        </div>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-        ยกระดับการเทรดสินทรัพย์ดิจิทัลบน <span class="text-red-600">BCTEX exchange</span>
-      </h1>
-
-      <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-        แพลตฟอร์มซื้อขายเหรียญดิจิทัลความเร็วสูง รองรับการเทรด <strong class="text-zinc-200">BCT Chain Token (BCT/USDT)</strong> และคู่เหรียญชั้นนำระดับโลก พร้อมกราฟเทคนิค RSI ครบเครื่องและระบบจับคู่ออร์เดอร์ตลอด 24 ชม.
-      </p>
-
-      <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
-        <a href="trade.html" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm sm:text-base transition red-glow">
-          เข้าสู่กระดานเทรด Spot
-        </a>
-        <a href="register.html" class="px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-medium text-sm sm:text-base transition">
-          เปิดบัญชีด้วยอีเมลฟรี
-        </a>
+      <div class="w-full md:w-72 bg-zinc-950/80 border border-red-900/40 rounded-2xl p-4 space-y-2">
+        <div class="text-xs text-zinc-400">คู่เทรดหลักเริ่มต้น</div>
+        <div class="text-xl font-bold text-white">BTC / USDT</div>
+        <div id="hero-btc-price" class="text-2xl font-mono font-bold text-emerald-400">--</div>
+        <div id="hero-btc-change" class="text-xs font-mono text-emerald-400">--%</div>
       </div>
     </section>
 
-    <!-- การ์ดแนะนำเหรียญ BCT Chain Token -->
-    <section class="luxury-card rounded-2xl p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
-        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-black border-2 border-red-500 flex items-center justify-center shrink-0 red-glow">
-          <span class="text-2xl font-bold text-white">B</span>
-        </div>
+    <!-- ตารางราคาสด 20 เหรียญหลักจาก Binance Global -->
+    <section class="luxury-card rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[11px] uppercase tracking-widest text-red-400 font-semibold">Featured Token</span>
-          <h2 class="text-xl font-bold text-white">BCT Chain Token (BCT/USDT)</h2>
-          <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-            เหรียญหลักประจำระบบนิเวศ BCTEX สภาพคล่องสูง ซื้อขายได้ทันทีตลอด 24 ชั่วโมง
-          </p>
+          <h2 class="text-lg sm:text-xl font-bold text-white">ตลาดสปอต 20 เหรียญหลัก (Live Binance)</h2>
+          <p class="text-xs text-zinc-400">อัปเดตราคาจริงทุก 3 วินาที กดที่เหรียญเพื่อเปิดหน้าเทรดทันที</p>
         </div>
-      </div>
-      <a href="trade.html" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl border border-red-600/70 text-red-400 hover:bg-red-600 hover:text-white text-sm font-medium transition">
-        เทรด BCT/USDT เลย &rarr;
-      </a>
-    </section>
-
-    <!-- ตารางตลาดซื้อขายสด (Live Market Preview) -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-white">ตลาดซื้อขายยอดนิยม (Live Market)</h3>
-        <span class="text-xs text-zinc-500">อัปเดตราคาอัตโนมัติ</span>
+        <span class="text-xs font-mono text-emerald-400">● Binance Global API</span>
       </div>
 
-      <div class="luxury-card rounded-2xl overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-zinc-950/90 text-zinc-400 text-xs uppercase border-b border-zinc-800">
-              <tr>
-                <th class="py-3.5 px-4">คู่เหรียญ</th>
-                <th class="py-3.5 px-4">ราคาล่าสุด (USDT)</th>
-                <th class="py-3.5 px-4">เปลี่ยนแปลง 24ชม.</th>
-                <th class="py-3.5 px-4 text-right">ดำเนินการ</th>
-              </tr>
-            </thead>
-            <tbody id="market-body" class="divide-y divide-zinc-900">
-              <!-- ข้อมูลจะอัปเดตด้วย JS ด้านล่าง -->
-            </tbody>
-          </table>
-        </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-zinc-800 text-zinc-400">
+              <th class="py-3 px-2">#</th>
+              <th class="py-3 px-2">คู่เหรียญ</th>
+              <th class="py-3 px-2 text-right">ราคาล่าสุด (USDT)</th>
+              <th class="py-3 px-2 text-right">24h เปลี่ยนแปลง</th>
+              <th class="py-3 px-2 text-right">24h สูงสุด</th>
+              <th class="py-3 px-2 text-right">24h ต่ำสุด</th>
+              <th class="py-3 px-2 text-right">ซื้อขาย</th>
+            </tr>
+          </thead>
+          <tbody id="market-rows" class="divide-y divide-zinc-900 font-mono"></tbody>
+        </table>
       </div>
     </section>
 
   </main>
 
-  <!-- แถบเมนูมือถือด้านล่าง (Bottom Mobile Nav) -->
   <footer class="border-t border-zinc-900 bg-[#09090B] py-4 px-4">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-      <div>&copy; 2026 BCTEX exchange. All rights reserved.</div>
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
+      <div>&copy; 2026 BCTEX exchange • เชื่อมต่อราคาจริง Binance Global (Fee 0.35%)</div>
       <div class="flex items-center gap-5">
         <a href="index.html" class="text-red-500 font-medium">หน้าแรก</a>
         <a href="trade.html" class="hover:text-zinc-300">กระดานเทรด</a>
@@ -143,51 +120,87 @@
   </footer>
 
   <script>
-    // ข้อมูลจำลองราคาวิ่งสดบนหน้าแรก (เชื่อมโยงกับเรทส่วนต่างมาตรฐาน)
-    const coins = [
-      { pair: 'BCT/USDT', name: 'BCT Chain Token', price: 1.4850, change: 4.62 },
-      { pair: 'BTC/USDT', name: 'Bitcoin', price: 94250.40, change: 1.85 },
-      { pair: 'ETH/USDT', name: 'Ethereum', price: 3340.15, change: -0.74 }
+    const TOP_20_PAIRS = [
+      { symbol: 'BTCUSDT', name: 'Bitcoin', base: 'BTC' },
+      { symbol: 'ETHUSDT', name: 'Ethereum', base: 'ETH' },
+      { symbol: 'BNBUSDT', name: 'BNB', base: 'BNB' },
+      { symbol: 'SOLUSDT', name: 'Solana', base: 'SOL' },
+      { symbol: 'XRPUSDT', name: 'Ripple', base: 'XRP' },
+      { symbol: 'DOGEUSDT', name: 'Dogecoin', base: 'DOGE' },
+      { symbol: 'ADAUSDT', name: 'Cardano', base: 'ADA' },
+      { symbol: 'TRXUSDT', name: 'TRON', base: 'TRX' },
+      { symbol: 'AVAXUSDT', name: 'Avalanche', base: 'AVAX' },
+      { symbol: 'TONUSDT', name: 'Toncoin', base: 'TON' },
+      { symbol: 'SHIBUSDT', name: 'Shiba Inu', base: 'SHIB' },
+      { symbol: 'DOTUSDT', name: 'Polkadot', base: 'DOT' },
+      { symbol: 'LINKUSDT', name: 'Chainlink', base: 'LINK' },
+      { symbol: 'BCHUSDT', name: 'Bitcoin Cash', base: 'BCH' },
+      { symbol: 'NEARUSDT', name: 'NEAR', base: 'NEAR' },
+      { symbol: 'LTCUSDT', name: 'Litecoin', base: 'LTC' },
+      { symbol: 'UNIUSDT', name: 'Uniswap', base: 'UNI' },
+      { symbol: 'APTUSDT', name: 'Aptos', base: 'APT' },
+      { symbol: 'SUIUSDT', name: 'Sui', base: 'SUI' },
+      { symbol: 'PEPEUSDT', name: 'Pepe', base: 'PEPE' }
     ];
 
-    function renderMarket() {
-      const tbody = document.getElementById('market-body');
-      tbody.innerHTML = coins.map(c => {
-        const isUp = c.change >= 0;
-        const colorClass = isUp ? 'text-emerald-400' : 'text-red-500';
-        const sign = isUp ? '+' : '';
-        return `
-          <tr class="hover:bg-zinc-900/50 transition">
-            <td class="py-4 px-4">
-              <div class="font-semibold text-white">${c.pair}</div>
-              <div class="text-xs text-zinc-500">${c.name}</div>
-            </td>
-            <td class="py-4 px-4 font-mono font-medium text-zinc-100">
-              $${c.price.toLocaleString('en-US', { minimumFractionDigits: c.price < 10 ? 4 : 2, maximumFractionDigits: c.price < 10 ? 4 : 2 })}
-            </td>
-            <td class="py-4 px-4 font-medium ${colorClass}">
-              ${sign}${c.change.toFixed(2)}%
-            </td>
-            <td class="py-4 px-4 text-right">
-              <a href="trade.html" class="inline-block px-3.5 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/40 text-xs font-medium transition">
-                เทรด
-              </a>
-            </td>
-          </tr>
-        `;
-      }).join('');
+    function fmtPrice(v) {
+      const n = parseFloat(v);
+      if (n >= 1000) return n.toFixed(2);
+      if (n >= 1) return n.toFixed(4);
+      if (n >= 0.01) return n.toFixed(5);
+      return n.toFixed(8);
     }
 
-    // จำลองราคาขยับทุก 2 วินาที
-    setInterval(() => {
-      coins.forEach(c => {
-        const delta = (Math.random() - 0.49) * 0.002;
-        c.price = +(c.price * (1 + delta)).toFixed(c.price < 10 ? 4 : 2);
-      });
-      renderMarket();
-    }, 2000);
+    async function loadMarketTable() {
+      try {
+        const res = await fetch('https://api.binance.com/api/v3/ticker/24hr');
+        const allTickers = await res.json();
+        const map = {};
+        allTickers.forEach(t => { map[t.symbol] = t; });
 
-    renderMarket();
+        const btc = map['BTCUSDT'];
+        if (btc) {
+          const p = parseFloat(btc.lastPrice);
+          const chg = parseFloat(btc.priceChangePercent);
+          const up = chg >= 0;
+          const pEl = document.getElementById('hero-btc-price');
+          const cEl = document.getElementById('hero-btc-change');
+          pEl.textContent = fmtPrice(p) + ' USDT';
+          pEl.className = `text-2xl font-mono font-bold ${up ? 'text-emerald-400' : 'text-red-500'}`;
+          cEl.textContent = `${up ? '+' : ''}${chg.toFixed(2)}% (24h)`;
+          cEl.className = `text-xs font-mono ${up ? 'text-emerald-400' : 'text-red-500'}`;
+        }
+
+        const tbody = document.getElementById('market-rows');
+        tbody.innerHTML = TOP_20_PAIRS.map((coin, idx) => {
+          const t = map[coin.symbol];
+          if (!t) return '';
+          const pct = parseFloat(t.priceChangePercent);
+          const up = pct >= 0;
+          return `
+            <tr onclick="location.href='trade.html'" class="hover:bg-red-950/20 cursor-pointer transition">
+              <td class="py-3 px-2 text-zinc-500">${idx + 1}</td>
+              <td class="py-3 px-2 font-sans">
+                <div class="font-bold text-white">${coin.base}/USDT</div>
+                <div class="text-xs text-zinc-400">${coin.name}</div>
+              </td>
+              <td class="py-3 px-2 text-right font-bold ${up ? 'text-emerald-400' : 'text-red-500'}">${fmtPrice(t.lastPrice)}</td>
+              <td class="py-3 px-2 text-right ${up ? 'text-emerald-400' : 'text-red-500'}">${up ? '+' : ''}${pct.toFixed(2)}%</td>
+              <td class="py-3 px-2 text-right text-zinc-300">${fmtPrice(t.highPrice)}</td>
+              <td class="py-3 px-2 text-right text-zinc-300">${fmtPrice(t.lowPrice)}</td>
+              <td class="py-3 px-2 text-right font-sans">
+                <a href="trade.html" class="inline-block px-3 py-1 rounded-lg bg-red-600/90 hover:bg-red-600 text-white text-xs font-medium">เทรด</a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Market load error:', err);
+      }
+    }
+
+    loadMarketTable();
+    setInterval(loadMarketTable, 3000);
   </script>
 </body>
 </html>
