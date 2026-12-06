@@ -28,9 +28,8 @@
 
       <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium">
         <a href="index.html" data-i18n="navHome" class="text-gray-300 hover:text-white transition">หน้าแรก</a>
-        <a href="trade.html" data-i18n="navTrade" class="text-gray-300 hover:text-white transition">กระดานเทรด Spot</a>
+        <a href="trade.html" data-i18n="navTrade" class="text-gray-300 hover:text-white transition">กระดานเทรด</a>
         <a href="wallet.html" data-i18n="navWallet" class="text-[#DC2626] font-semibold">กระเป๋าเงิน</a>
-        <a href="register.html" data-i18n="navRegister" class="rounded-lg bg-[#DC2626] px-3 py-1.5 text-white hover:bg-red-500 transition">สมัครสมาชิก</a>
       </nav>
 
       <div class="flex items-center rounded-lg border border-red-900/70 bg-[#12090b] p-0.5 text-xs font-semibold shrink-0">
@@ -44,12 +43,12 @@
     <section class="rounded-2xl border border-red-950/80 bg-[#11080a] p-5 sm:p-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p id="lbl-est-value" class="text-xs uppercase tracking-wider text-gray-400">มูลค่ารวมโดยประมาณ</p>
+          <p data-i18n="estValue" class="text-xs uppercase tracking-wider text-gray-400">มูลค่ารวมโดยประมาณ</p>
           <div class="mt-1 flex items-baseline gap-2">
             <span id="total-usdt" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0.00</span>
             <span class="text-sm font-semibold text-[#DC2626]">USDT</span>
           </div>
-          <p id="lbl-sub-note" class="mt-1 text-xs text-gray-400">ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ</p>
+          <p data-i18n="subNote" class="mt-1 text-xs text-gray-400">ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -76,7 +75,7 @@
     <section class="rounded-2xl border border-red-950/80 bg-[#11080a] overflow-hidden">
       <div class="flex items-center justify-between border-b border-red-950/70 px-5 py-4">
         <h1 data-i18n="walletTitle" class="text-lg font-bold text-white">กระเป๋าเหรียญรายตัว</h1>
-        <span id="lbl-asset-col" class="text-xs text-gray-400">ยอดคงเหลือ / มูลค่า</span>
+        <span data-i18n="colRight" class="text-xs text-gray-400">ยอดคงเหลือ / มูลค่า</span>
       </div>
 
       <div id="wallet-list" class="divide-y divide-red-950/50"></div>
@@ -87,9 +86,8 @@
     const I18N = {
       th: {
         navHome: 'หน้าแรก',
-        navTrade: 'กระดานเทรด Spot',
+        navTrade: 'กระดานเทรด',
         navWallet: 'กระเป๋าเงิน',
-        navRegister: 'สมัครสมาชิก',
         estValue: 'มูลค่ารวมโดยประมาณ',
         subNote: 'ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ',
         actDeposit: 'ฝาก',
@@ -105,7 +103,6 @@
         navHome: 'Home',
         navTrade: 'Spot Trade',
         navWallet: 'Wallet',
-        navRegister: 'Sign Up',
         estValue: 'Est. Total Value',
         subNote: 'Balances grouped by individual asset',
         actDeposit: 'Deposit',
@@ -120,32 +117,32 @@
     };
 
     const COINS = [
-      { symbol: 'USDT', name: 'TetherUS', balance: 0, price: 1 },
-      { symbol: 'BTC', name: 'Bitcoin', balance: 0, price: 0 },
-      { symbol: 'ETH', name: 'Ethereum', balance: 0, price: 0 },
-      { symbol: 'BNB', name: 'BNB', balance: 0, price: 0 },
-      { symbol: 'SOL', name: 'Solana', balance: 0, price: 0 },
-      { symbol: 'XRP', name: 'Ripple', balance: 0, price: 0 },
-      { symbol: 'DOGE', name: 'Dogecoin', balance: 0, price: 0 },
-      { symbol: 'ADA', name: 'Cardano', balance: 0, price: 0 },
-      { symbol: 'TRX', name: 'TRON', balance: 0, price: 0 },
-      { symbol: 'AVAX', name: 'Avalanche', balance: 0, price: 0 },
-      { symbol: 'TON', name: 'Toncoin', balance: 0, price: 0 },
-      { symbol: 'LINK', name: 'Chainlink', balance: 0, price: 0 },
-      { symbol: 'DOT', name: 'Polkadot', balance: 0, price: 0 },
-      { symbol: 'SUI', name: 'Sui', balance: 0, price: 0 },
-      { symbol: 'LTC', name: 'Litecoin', balance: 0, price: 0 },
-      { symbol: 'NEAR', name: 'NEAR Protocol', balance: 0, price: 0 },
-      { symbol: 'UNI', name: 'Uniswap', balance: 0, price: 0 },
-      { symbol: 'APT', name: 'Aptos', balance: 0, price: 0 },
-      { symbol: 'PEPE', name: 'Pepe', balance: 0, price: 0 },
-      { symbol: 'ETC', name: 'Ethereum Classic', balance: 0, price: 0 }
+      { symbol: 'USDT', name: 'TetherUS', balance: 0, price: 1, color: '#16a34a' },
+      { symbol: 'BTC', name: 'Bitcoin', balance: 0, price: 0, color: '#f59e0b' },
+      { symbol: 'ETH', name: 'Ethereum', balance: 0, price: 0, color: '#6366f1' },
+      { symbol: 'BNB', name: 'BNB', balance: 0, price: 0, color: '#eab308' },
+      { symbol: 'SOL', name: 'Solana', balance: 0, price: 0, color: '#10b981' },
+      { symbol: 'XRP', name: 'Ripple', balance: 0, price: 0, color: '#38bdf8' },
+      { symbol: 'DOGE', name: 'Dogecoin', balance: 0, price: 0, color: '#ca8a04' },
+      { symbol: 'ADA', name: 'Cardano', balance: 0, price: 0, color: '#3b82f6' },
+      { symbol: 'TRX', name: 'TRON', balance: 0, price: 0, color: '#ef4444' },
+      { symbol: 'AVAX', name: 'Avalanche', balance: 0, price: 0, color: '#e11d48' },
+      { symbol: 'TON', name: 'Toncoin', balance: 0, price: 0, color: '#0ea5e9' },
+      { symbol: 'LINK', name: 'Chainlink', balance: 0, price: 0, color: '#2563eb' },
+      { symbol: 'DOT', name: 'Polkadot', balance: 0, price: 0, color: '#ec4899' },
+      { symbol: 'SUI', name: 'Sui', balance: 0, price: 0, color: '#06b6d4' },
+      { symbol: 'LTC', name: 'Litecoin', balance: 0, price: 0, color: '#94a3b8' },
+      { symbol: 'NEAR', name: 'NEAR Protocol', balance: 0, price: 0, color: '#a3e635' },
+      { symbol: 'UNI', name: 'Uniswap', balance: 0, price: 0, color: '#f43f5e' },
+      { symbol: 'APT', name: 'Aptos', balance: 0, price: 0, color: '#14b8a6' },
+      { symbol: 'PEPE', name: 'Pepe', balance: 0, price: 0, color: '#22c55e' },
+      { symbol: 'ETC', name: 'Ethereum Classic', balance: 0, price: 0, color: '#34d399' }
     ];
 
     let currentLang = localStorage.getItem('bctex_lang') || 'th';
 
     function coinIconUrl(symbol) {
-      return `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
+      return `https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color/${symbol.toLowerCase()}.png`;
     }
 
     function renderWallet() {
@@ -155,10 +152,7 @@
         const key = el.getAttribute('data-i18n');
         if (t[key]) el.textContent = t[key];
       });
-      document.getElementById('lbl-est-value').textContent = t.estValue;
-      document.getElementById('lbl-sub-note').textContent = t.subNote;
       document.getElementById('asset-count-label').textContent = t.assetCount(COINS.length);
-      document.getElementById('lbl-asset-col').textContent = t.colRight;
 
       document.getElementById('btn-th').className = currentLang === 'th'
         ? 'rounded-md bg-[#DC2626] px-2.5 py-1 text-white'
@@ -177,13 +171,13 @@
         return `
           <div class="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-red-950/20 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-red-900/60 bg-[#180a0d] overflow-hidden">
-                <span class="text-xs font-bold text-red-300">${coin.symbol.slice(0, 2)}</span>
+              <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 overflow-hidden" style="background-color: ${coin.color}22;">
+                <span class="text-xs font-extrabold text-white">${coin.symbol.slice(0, 3)}</span>
                 <img
                   src="${coinIconUrl(coin.symbol)}"
                   alt="${coin.symbol}"
-                  class="absolute inset-0 h-full w-full object-cover"
-                  onerror="this.style.display='none'"
+                  class="absolute inset-0 h-full w-full object-cover bg-[#11080a]"
+                  onerror="this.remove()"
                 />
               </div>
               <div class="truncate">
