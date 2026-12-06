@@ -12,34 +12,43 @@
       background-color: #070709;
       color: #f9fafb;
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#070709] text-gray-100">
   <header class="sticky top-0 z-30 border-b border-red-950/70 bg-[#070709]/95 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 py-3">
       <a href="index.html" class="inline-flex flex-col leading-none select-none shrink-0">
-        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+        <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
           BC<span class="text-[#DC2626]">TEX</span>
         </span>
-        <span class="text-[11px] font-medium tracking-[0.2em] uppercase text-red-400 mt-0.5">
+        <span class="text-[10px] font-medium tracking-[0.2em] uppercase text-red-400 mt-0.5">
           exchange
         </span>
       </a>
 
-      <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium">
-        <a href="index.html" data-i18n="navHome" class="text-gray-300 hover:text-white transition">หน้าแรก</a>
-        <a href="trade.html" data-i18n="navTrade" class="text-gray-300 hover:text-white transition">กระดานเทรด</a>
-        <a href="wallet.html" data-i18n="navWallet" class="text-[#DC2626] font-semibold">กระเป๋าเงิน</a>
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar whitespace-nowrap">
+        <a href="index.html" data-i18n="navHome" class="text-gray-300 hover:text-white transition shrink-0">หน้าแรก</a>
+        <a href="trade.html" data-i18n="navTrade" class="text-gray-300 hover:text-white transition shrink-0">กระดานเทรด Spot</a>
+        <a href="wallet.html" data-i18n="navWallet" class="text-[#DC2626] font-semibold shrink-0">กระเป๋าเงิน</a>
+        <a href="register.html" data-i18n="navRegister" class="rounded-lg bg-[#DC2626] px-2.5 py-1.5 text-white hover:bg-red-500 transition shrink-0">สมัครสมาชิก</a>
       </nav>
 
       <div class="flex items-center rounded-lg border border-red-900/70 bg-[#12090b] p-0.5 text-xs font-semibold shrink-0">
-        <button type="button" id="btn-th" onclick="setLang('th')" class="rounded-md bg-[#DC2626] px-2.5 py-1 text-white">TH</button>
-        <button type="button" id="btn-en" onclick="setLang('en')" class="rounded-md px-2.5 py-1 text-gray-300 hover:text-white">EN</button>
+        <button type="button" id="btn-th" onclick="setLang('th')" class="rounded-md bg-[#DC2626] px-2 py-1 text-white">TH</button>
+        <button type="button" id="btn-en" onclick="setLang('en')" class="rounded-md px-2 py-1 text-gray-300 hover:text-white">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-6 space-y-6">
+  <main class="mx-auto max-w-6xl px-3 sm:px-4 py-6 space-y-6">
+    <!-- Portfolio Summary Card -->
     <section class="rounded-2xl border border-red-950/80 bg-[#11080a] p-5 sm:p-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -52,14 +61,16 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-i18n="actDeposit" class="rounded-xl bg-[#DC2626] px-4 py-2 text-sm font-semibold text-white hover:bg-red-500 transition">ฝาก</button>
-          <button type="button" data-i18n="actWithdraw" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-sm font-semibold text-gray-200 hover:border-red-600 transition">ถอน</button>
-          <button type="button" data-i18n="actTransfer" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-sm font-semibold text-gray-200 hover:border-red-600 transition">โอน</button>
-          <a href="trade.html" data-i18n="actTrade" class="rounded-xl border border-red-700/70 bg-red-950/40 px-4 py-2 text-sm font-semibold text-red-300 hover:bg-red-900/40 transition">เทรด</a>
+          <button type="button" onclick="openActionMsg('deposit')" data-i18n="actDeposit" class="rounded-xl bg-[#DC2626] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-red-500 transition">ฝาก</button>
+          <button type="button" onclick="openActionMsg('withdraw')" data-i18n="actWithdraw" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:border-red-600 transition">ถอน</button>
+          <button type="button" onclick="openActionMsg('transfer')" data-i18n="actTransfer" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:border-red-600 transition">โอน</button>
+          <a href="trade.html" data-i18n="actTrade" class="rounded-xl border border-red-700/70 bg-red-950/40 px-4 py-2 text-xs sm:text-sm font-semibold text-red-300 hover:bg-red-900/40 transition">เทรด</a>
         </div>
       </div>
 
-      <div class="mt-5">
+      <p id="wallet-action-note" class="mt-3 text-xs text-red-300 min-h-[1rem]"></p>
+
+      <div class="mt-4">
         <div class="flex items-center justify-between text-xs text-gray-400 mb-2">
           <span data-i18n="lblAllocation">สัดส่วนสินทรัพย์</span>
           <span id="asset-count-label">20 เหรียญ</span>
@@ -72,6 +83,7 @@
       </div>
     </section>
 
+    <!-- Individual Coin Balances List -->
     <section class="rounded-2xl border border-red-950/80 bg-[#11080a] overflow-hidden">
       <div class="flex items-center justify-between border-b border-red-950/70 px-5 py-4">
         <h1 data-i18n="walletTitle" class="text-lg font-bold text-white">กระเป๋าเหรียญรายตัว</h1>
@@ -86,8 +98,9 @@
     const I18N = {
       th: {
         navHome: 'หน้าแรก',
-        navTrade: 'กระดานเทรด',
+        navTrade: 'กระดานเทรด Spot',
         navWallet: 'กระเป๋าเงิน',
+        navRegister: 'สมัครสมาชิก',
         estValue: 'มูลค่ารวมโดยประมาณ',
         subNote: 'ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ',
         actDeposit: 'ฝาก',
@@ -97,12 +110,16 @@
         lblAllocation: 'สัดส่วนสินทรัพย์',
         assetCount: 👎 => `${n} เหรียญ`,
         walletTitle: 'กระเป๋าเหรียญรายตัว',
-        colRight: 'ยอดคงเหลือ / มูลค่า'
+        colRight: 'ยอดคงเหลือ / มูลค่า',
+        msgDeposit: 'เลือกเหรียญที่ต้องการฝากในรายการด้านล่างเพื่อดำเนินการ',
+        msgWithdraw: 'ตรวจสอบยอดคงเหลือของเหรียญก่อนทำรายการถอน',
+        msgTransfer: 'พร้อมโอนย้ายสินทรัพย์ระหว่างกระเป๋าในระบบ'
       },
       en: {
         navHome: 'Home',
         navTrade: 'Spot Trade',
         navWallet: 'Wallet',
+        navRegister: 'Sign Up',
         estValue: 'Est. Total Value',
         subNote: 'Balances grouped by individual asset',
         actDeposit: 'Deposit',
@@ -112,7 +129,10 @@
         lblAllocation: 'Allocation',
         assetCount: 👎 => `${n} Assets`,
         walletTitle: 'Assets',
-        colRight: 'Balance / Value'
+        colRight: 'Balance / Value',
+        msgDeposit: 'Choose an asset from the list below to deposit.',
+        msgWithdraw: 'Check your available coin balance before withdrawing.',
+        msgTransfer: 'Ready to transfer assets across wallets.'
       }
     };
 
@@ -145,6 +165,14 @@
       return `https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color/${symbol.toLowerCase()}.png`;
     }
 
+    function openActionMsg(type) {
+      const t = I18N[currentLang];
+      const el = document.getElementById('wallet-action-note');
+      if (type === 'deposit') el.textContent = t.msgDeposit;
+      else if (type === 'withdraw') el.textContent = t.msgWithdraw;
+      else el.textContent = t.msgTransfer;
+    }
+
     function renderWallet() {
       const t = I18N[currentLang];
       document.documentElement.lang = currentLang;
@@ -155,11 +183,11 @@
       document.getElementById('asset-count-label').textContent = t.assetCount(COINS.length);
 
       document.getElementById('btn-th').className = currentLang === 'th'
-        ? 'rounded-md bg-[#DC2626] px-2.5 py-1 text-white'
-        : 'rounded-md px-2.5 py-1 text-gray-300 hover:text-white';
+        ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white'
+        : 'rounded-md px-2 py-1 text-gray-300 hover:text-white';
       document.getElementById('btn-en').className = currentLang === 'en'
-        ? 'rounded-md bg-[#DC2626] px-2.5 py-1 text-white'
-        : 'rounded-md px-2.5 py-1 text-gray-300 hover:text-white';
+        ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white'
+        : 'rounded-md px-2 py-1 text-gray-300 hover:text-white';
 
       const container = document.getElementById('wallet-list');
       let totalUsdt = 0;
@@ -168,14 +196,18 @@
         const val = coin.balance * (coin.symbol === 'USDT' ? 1 : coin.price);
         totalUsdt += val;
         const pair = coin.symbol === 'USDT' ? 'BTCUSDT' : `${coin.symbol}USDT`;
+
         return `
-          <div class="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-red-950/20 transition">
+          <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 hover:bg-red-950/20 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 overflow-hidden" style="background-color: ${coin.color}22;">
-                <span class="text-xs font-extrabold text-white">${coin.symbol.slice(0, 3)}</span>
+              <div
+                class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 overflow-hidden"
+                style="background-color: ${coin.color}26;"
+              >
+                <span class="text-[11px] font-extrabold text-white tracking-tight">${coin.symbol.slice(0, 4)}</span>
                 <img
                   src="${coinIconUrl(coin.symbol)}"
-                  alt="${coin.symbol}"
+                  alt="${coin.symbol} logo"
                   class="absolute inset-0 h-full w-full object-cover bg-[#11080a]"
                   onerror="this.remove()"
                 />
@@ -186,7 +218,7 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-4 shrink-0">
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
               <div class="text-right">
                 <div class="text-sm font-semibold text-white tabular-nums">${coin.balance.toFixed(4)}</div>
                 <div class="text-xs text-gray-400 tabular-nums">$${val.toFixed(2)}</div>
