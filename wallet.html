@@ -12,13 +12,8 @@
       background-color: #070709;
       color: #f9fafb;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen bg-[#070709] text-gray-100">
@@ -159,62 +154,32 @@
   <script>
     const I18N = {
       th: {
-        navHome: 'หน้าแรก',
-        navTrade: 'กระดานเทรด',
-        navWallet: 'กระเป๋าเงิน',
-        estValue: 'มูลค่ารวมโดยประมาณ',
-        lblWalletCode: 'รหัสกระเป๋าส่วนตัว',
-        lblAllocation: 'สัดส่วนสินทรัพย์',
-        assetCount: 👎 => `${n} เหรียญ`,
-        actDeposit: 'ฝาก',
-        actWithdraw: 'ถอน',
-        actTransfer: 'โอน',
-        actTrade: 'เทรด',
-        lblCoin: 'เหรียญ',
-        lblNet: 'เครือข่าย',
-        lblMyAddr: 'เลขกระเป๋าฝากของบัญชีนี้',
-        btnCopy: 'คัดลอก',
-        btnConfirmDep: 'ยืนยันฝากเข้ากระเป๋า',
-        lblDestAddr: 'เลขกระเป๋าปลายทาง',
-        lblAmt: 'จำนวนเหรียญ',
-        walletTitle: 'กระเป๋าเหรียญรายตัว',
-        logTitle: 'ประวัติฝาก-ถอน-โอน',
-        noLog: 'ยังไม่มีรายการ',
-        copied: 'คัดลอกเลขกระเป๋าแล้ว',
+        navHome: 'หน้าแรก', navTrade: 'กระดานเทรด', navWallet: 'กระเป๋าเงิน',
+        estValue: 'มูลค่ารวมโดยประมาณ', lblWalletCode: 'รหัสกระเป๋าส่วนตัว',
+        lblAllocation: 'สัดส่วนสินทรัพย์', assetCount: 👎 => `${n} เหรียญ`,
+        actDeposit: 'ฝาก', actWithdraw: 'ถอน', actTransfer: 'โอน', actTrade: 'เทรด',
+        lblCoin: 'เหรียญ', lblNet: 'เครือข่าย', lblMyAddr: 'เลขกระเป๋าฝากของบัญชีนี้',
+        btnCopy: 'คัดลอก', btnConfirmDep: 'ยืนยันฝากเข้ากระเป๋า',
+        lblDestAddr: 'เลขกระเป๋าปลายทาง', lblAmt: 'จำนวนเหรียญ',
+        walletTitle: 'กระเป๋าเหรียญรายตัว', logTitle: 'ประวัติฝาก-ถอน-โอน',
+        noLog: 'ยังไม่มีรายการ', copied: 'คัดลอกเลขกระเป๋าแล้ว',
         depOk: (amt, sym) => `ฝาก ${amt} ${sym} เข้ากระเป๋าแล้ว`,
-        errAmt: 'กรุณากรอกจำนวนเหรียญ',
-        errAddr: 'กรุณากรอกเลขกระเป๋าปลายทาง',
-        errBal: 'ยอดคงเหลือไม่พอ',
-        wdrOk: (tag, amt, sym, addr) => `${tag} ${amt} ${sym} ไปยัง ${addr} แล้ว`
+        errAmt: 'กรุณากรอกจำนวนเหรียญ', errAddr: 'กรุณากรอกเลขกระเป๋าปลายทาง',
+        errBal: 'ยอดคงเหลือไม่พอ', wdrOk: (tag, amt, sym, addr) => `${tag} ${amt} ${sym} ไปยัง ${addr} แล้ว`
       },
       en: {
-        navHome: 'Home',
-        navTrade: 'Spot Trade',
-        navWallet: 'Wallet',
-        estValue: 'Est. Total Value',
-        lblWalletCode: 'Personal Wallet ID',
-        lblAllocation: 'Allocation',
-        assetCount: 👎 => `${n} Assets`,
-        actDeposit: 'Deposit',
-        actWithdraw: 'Withdraw',
-        actTransfer: 'Transfer',
-        actTrade: 'Trade',
-        lblCoin: 'Asset',
-        lblNet: 'Network',
-        lblMyAddr: 'Your Deposit Address',
-        btnCopy: 'Copy',
-        btnConfirmDep: 'Confirm Deposit',
-        lblDestAddr: 'Destination Address',
-        lblAmt: 'Amount',
-        walletTitle: 'Assets',
-        logTitle: 'Deposit / Withdraw / Transfer Log',
-        noLog: 'No transactions yet.',
-        copied: 'Address copied.',
+        navHome: 'Home', navTrade: 'Spot Trade', navWallet: 'Wallet',
+        estValue: 'Est. Total Value', lblWalletCode: 'Personal Wallet ID',
+        lblAllocation: 'Allocation', assetCount: 👎 => `${n} Assets`,
+        actDeposit: 'Deposit', actWithdraw: 'Withdraw', actTransfer: 'Transfer', actTrade: 'Trade',
+        lblCoin: 'Asset', lblNet: 'Network', lblMyAddr: 'Your Deposit Address',
+        btnCopy: 'Copy', btnConfirmDep: 'Confirm Deposit',
+        lblDestAddr: 'Destination Address', lblAmt: 'Amount',
+        walletTitle: 'Assets', logTitle: 'Deposit / Withdraw / Transfer Log',
+        noLog: 'No transactions yet.', copied: 'Address copied.',
         depOk: (amt, sym) => `Deposited ${amt} ${sym}.`,
-        errAmt: 'Enter a valid amount.',
-        errAddr: 'Enter destination address.',
-        errBal: 'Insufficient balance.',
-        wdrOk: (tag, amt, sym, addr) => `${tag} ${amt} ${sym} to ${addr} completed.`
+        errAmt: 'Enter a valid amount.', errAddr: 'Enter destination address.',
+        errBal: 'Insufficient balance.', wdrOk: (tag, amt, sym, addr) => `${tag} ${amt} ${sym} to ${addr} completed.`
       }
     };
 
@@ -292,9 +257,7 @@
       }
     }
 
-    function closeWalletBox() {
-      document.getElementById('wallet-panel').classList.add('hidden');
-    }
+    function closeWalletBox() { document.getElementById('wallet-panel').classList.add('hidden'); }
 
     function updatePanelAddress() {
       const sym = document.getElementById('panel-coin').value || 'USDT';
@@ -305,9 +268,7 @@
     function copyMyAddr() {
       const t = I18N[lang];
       const addr = document.getElementById('my-deposit-addr').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr).catch(() => {});
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).catch(() => {});
       document.getElementById('panel-status').textContent = t.copied + ' (' + addr.slice(0, 12) + '...)';
     }
 
@@ -315,21 +276,14 @@
       const t = I18N[lang];
       const sym = document.getElementById('panel-coin').value;
       const amt = parseFloat(document.getElementById('dep-amt').value) || 0;
-      if (amt <= 0) {
-        document.getElementById('panel-status').textContent = t.errAmt;
-        return;
-      }
+      if (amt <= 0) { document.getElementById('panel-status').textContent = t.errAmt; return; }
       const coin = COINS.find((c) => c.symbol === sym);
-      if (coin) {
-        coin.balance += amt;
-        hiddenSet.delete(sym);
-      }
+      if (coin) { coin.balance += amt; hiddenSet.delete(sym); }
       const addr = document.getElementById('my-deposit-addr').textContent;
       logs.unshift(new Date().toLocaleTimeString() + ' · +' + amt + ' ' + sym + ' (' + addr.slice(0, 10) + '...)');
       document.getElementById('dep-amt').value = '';
       document.getElementById('panel-status').textContent = t.depOk(amt, sym);
-      drawLogs();
-      drawWallet();
+      drawLogs(); drawWallet();
     }
 
     function doWithdraw() {
@@ -338,34 +292,21 @@
       const addr = document.getElementById('wdr-addr').value.trim();
       const amt = parseFloat(document.getElementById('wdr-amt').value) || 0;
       const coin = COINS.find((c) => c.symbol === sym);
-      if (!addr) {
-        document.getElementById('panel-status').textContent = t.errAddr;
-        return;
-      }
-      if (amt <= 0) {
-        document.getElementById('panel-status').textContent = t.errAmt;
-        return;
-      }
-      if (!coin || coin.balance < amt) {
-        document.getElementById('panel-status').textContent = t.errBal;
-        return;
-      }
+      if (!addr) { document.getElementById('panel-status').textContent = t.errAddr; return; }
+      if (amt <= 0) { document.getElementById('panel-status').textContent = t.errAmt; return; }
+      if (!coin || coin.balance < amt) { document.getElementById('panel-status').textContent = t.errBal; return; }
       coin.balance -= amt;
       const tag = panelMode === 'withdraw' ? t.actWithdraw : t.actTransfer;
       logs.unshift(new Date().toLocaleTimeString() + ' · ' + tag + ' -' + amt + ' ' + sym + ' → ' + addr);
       document.getElementById('wdr-amt').value = '';
       document.getElementById('panel-status').textContent = t.wdrOk(tag, amt, sym, addr);
-      drawLogs();
-      drawWallet();
+      drawLogs(); drawWallet();
     }
 
     function drawLogs() {
       const t = I18N[lang];
       const el = document.getElementById('log-list');
-      if (!logs.length) {
-        el.innerHTML = '<div class="py-2">' + t.noLog + '</div>';
-        return;
-      }
+      if (!logs.length) { el.innerHTML = '<div class="py-2">' + t.noLog + '</div>'; return; }
       el.innerHTML = logs.slice(0, 8).map((x) => '<div class="py-2 text-gray-200 tabular-nums">' + x + '</div>').join('');
     }
 
@@ -377,10 +318,7 @@
       drawWallet();
     }
 
-    function hideOne(sym) {
-      hiddenSet.add(sym);
-      drawWallet();
-    }
+    function hideOne(sym) { hiddenSet.add(sym); drawWallet(); }
 
     function showAllCoins() {
       hiddenSet.clear();
@@ -398,12 +336,8 @@
         if (t[key]) el.textContent = t[key];
       });
 
-      document.getElementById('btn-th').className = lang === 'th'
-        ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white'
-        : 'rounded-md px-2 py-1 text-gray-300 hover:text-white';
-      document.getElementById('btn-en').className = lang === 'en'
-        ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white'
-        : 'rounded-md px-2 py-1 text-gray-300 hover:text-white';
+      document.getElementById('btn-th').className = lang === 'th' ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white' : 'rounded-md px-2 py-1 text-gray-300 hover:text-white';
+      document.getElementById('btn-en').className = lang === 'en' ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white' : 'rounded-md px-2 py-1 text-gray-300 hover:text-white';
 
       const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
       let total = 0;
@@ -417,10 +351,7 @@
       const bar = document.getElementById('allocation-bar');
       if (total > 0) {
         const activeSegs = vals.filter((s) => s.value > 0);
-        bar.innerHTML = activeSegs.map((s) => {
-          const pct = Math.max(2, (s.value / total) * 100);
-          return '<div class="h-full" style="width:' + pct + '%; background-color:' + s.color + ';"></div>';
-        }).join('');
+        bar.innerHTML = activeSegs.map((s) => '<div class="h-full" style="width:' + Math.max(2, (s.value / total) * 100) + '%; background-color:' + s.color + ';"></div>').join('');
       } else {
         bar.innerHTML = '<div class="h-full bg-[#DC2626]" style="width: 100%"></div>';
       }
@@ -470,8 +401,7 @@
     function setLang(nextLang) {
       lang = nextLang;
       localStorage.setItem('bctex_lang', nextLang);
-      drawLogs();
-      drawWallet();
+      drawLogs(); drawWallet();
     }
 
     async function syncPrices() {
