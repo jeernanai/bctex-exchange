@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กระเป๋าเงิน & ประวัติการซื้อขาย | BCTEX exchange</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #070709;
+      color: #F4F4F5;
+    }
+    .luxury-card {
+      background: linear-gradient(145deg, #111115 0%, #0A0A0D 100%);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+    .red-glow {
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+  <!-- แถบเมนูด้านบน -->
+  <header class="sticky top-0 z-50 bg-[#09090B]/95 backdrop-blur border-b border-red-950/60">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full border-2 border-red-600 flex items-center justify-center bg-red-950/30">
+          <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="text-xl font-bold tracking-wider text-red-600">BCTEX</span>
+          <span class="block text-[11px] tracking-[0.22em] text-zinc-400">exchange</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="text-zinc-300 hover:text-red-400 transition">หน้าแรก</a>
+        <a href="trade.html" class="text-zinc-300 hover:text-red-400 transition">กระดานเทรด Spot</a>
+        <a href="wallet.html" class="text-red-500 font-medium">กระเป๋าเงิน</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <span id="user-badge" class="hidden sm:inline-block text-xs px-3 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300"></span>
+        <a href="trade.html" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-red-600 hover:bg-red-700 text-white transition">
+          ไปหน้าเทรด
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-6 w-full">
+
+    <!-- การ์ดยอดรวมพอร์ต -->
+    <section class="luxury-card rounded-2xl p-5 sm:p-7 red-glow flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <div class="text-xs text-zinc-400 uppercase tracking-wider">มูลค่าสินทรัพย์รวมโดยประมาณ (Estimated Balance)</div>
+        <div class="flex items-baseline gap-3">
+          <span id="total-portfolio" class="text-3xl sm:text-4xl font-mono font-bold text-white">14,340.00</span>
+          <span class="text-sm font-semibold text-red-500">USDT</span>
+        </div>
+        <div class="text-xs text-emerald-400">
+          กำไรส่วนต่างสะสมรอบล่าสุด: <span id="realized-profit" class="font-mono font-semibold">+28.00 USDT</span> (โซนกลาง 0.28% หลังหัก Fee 0.35%)
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="openActionBox('deposit')" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold transition">
+          + ฝาก USDT
+        </button>
+        <button onclick="openActionBox('withdraw')" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs sm:text-sm font-medium transition">
+          ถอน USDT
+        </button>
+      </div>
+    </section>
+
+    <!-- กล่องฝาก / ถอน (แสดงเมื่อกดปุ่ม) -->
+    <section id="action-panel" class="hidden luxury-card rounded-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="action-title" class="text-sm font-bold text-white">ฝากสินทรัพย์ USDT</h3>
+        <button onclick="closeActionBox()" class="text-xs text-zinc-400 hover:text-white">ปิด ✕</button>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="action-amount" type="number" min="1" step="any" placeholder="ระบุจำนวน USDT เช่น 500" class="flex-1 bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:outline-none" />
+        <button onclick="confirmAction()" class="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
+          ยืนยันรายการ
+        </button>
+      </div>
+      <div id="action-msg" class="text-xs text-zinc-400"></div>
+    </section>
+
+    <!-- รายการสินทรัพย์ในกระเป๋า -->
+    <section class="space-y-3">
+      <h2 class="text-base sm:text-lg font-semibold text-white">ยอดคงเหลือแยกตามเหรียญ (Spot Wallet)</h2>
+      <div class="luxury-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-zinc-950/90 text-zinc-400 text-xs uppercase border-b border-zinc-800">
+              <tr>
+                <th class="py-3.5 px-4">เหรียญ</th>
+                <th class="py-3.5 px-4">ยอดคงเหลือ</th>
+                <th class="py-3.5 px-4">มูลค่า (USDT)</th>
+                <th class="py-3.5 px-4 text-right">การจัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="asset-rows" class="divide-y divide-zinc-900 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ประวัติการซื้อขาย (Order History) -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-semibold text-white">ประวัติการซื้อขายล่าสุด (Order History)</h2>
+        <span class="text-xs text-zinc-500">หักค่าธรรมเนียมเทรด 0.35%</span>
+      </div>
+
+      <div class="luxury-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-zinc-950/90 text-zinc-400 text-xs uppercase border-b border-zinc-800">
+              <tr>
+                <th class="py-3.5 px-4">เวลา</th>
+                <th class="py-3.5 px-4">คู่เหรียญ</th>
+                <th class="py-3.5 px-4">ฝั่ง</th>
+                <th class="py-3.5 px-4">ราคา</th>
+                <th class="py-3.5 px-4">จำนวน</th>
+                <th class="py-3.5 px-4">Fee (0.35%)</th>
+                <th class="py-3.5 px-4 text-right">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="history-rows" class="divide-y divide-zinc-900 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- แถบนำทางด้านล่าง -->
+  <footer class="border-t border-zinc-900 bg-[#09090B] py-4 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <div>&copy; 2026 BCTEX exchange. All rights reserved.</div>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-zinc-300">หน้าแรก</a>
+        <a href="trade.html" class="hover:text-zinc-300">กระดานเทรด</a>
+        <a href="register.html" class="hover:text-zinc-300">สมัครสมาชิก</a>
+        <a href="wallet.html" class="text-red-500 font-medium">กระเป๋าเงิน</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FEE_RATE = 0.0035;
+    let mode = 'deposit';
+
+    const assets = [
+      { symbol: 'USDT', name: 'Tether USD', amount: 10000.00, rate: 1.00, dec: 2 },
+      { symbol: 'BCT', name: 'BCT Chain Token', amount: 2000.0000, rate: 1.4850, dec: 4 },
+      { symbol: 'BTC', name: 'Bitcoin', amount: 0.0140, rate: 94250.40, dec: 4 }
+    ];
+
+    const historyData = [
+      { time: '09:32:14', pair: 'BCT/USDT', side: 'BUY', price: '1.4800', qty: '67.5675 BCT', fee: '0.35 USDT', status: 'สำเร็จ' },
+      { time: '09:35:48', pair: 'BCT/USDT', side: 'SELL', price: '1.4893', qty: '67.5675 BCT', fee: '0.35 USDT', status: 'สำเร็จ' },
+      { time: '09:40:10', pair: 'BTC/USDT', side: 'BUY', price: '94100.00', qty: '0.0010 BTC', fee: '0.33 USDT', status: 'สำเร็จ' }
+    ];
+
+    function initUser() {
+      const raw = localStorage.getItem('bctex_user');
+      if (raw) {
+        try {
+          const u = JSON.parse(raw);
+          const badge = document.getElementById('user-badge');
+          badge.textContent = `สมาชิก: ${u.username}`;
+          badge.classList.remove('hidden');
+        } catch (e) {}
+      }
+    }
+
+    function renderWallet() {
+      let total = 0;
+      document.getElementById('asset-rows').innerHTML = assets.map(a => {
+        const val = a.amount * a.rate;
+        total += val;
+        return `
+          <tr class="hover:bg-zinc-900/40 transition">
+            <td class="py-3.5 px-4 font-sans">
+              <div class="font-semibold text-white">${a.symbol}</div>
+              <div class="text-xs text-zinc-500">${a.name}</div>
+            </td>
+            <td class="py-3.5 px-4 text-zinc-200">${a.amount.toFixed(a.dec)}</td>
+            <td class="py-3.5 px-4 text-zinc-300">$${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td class="py-3.5 px-4 text-right font-sans">
+              <a href="trade.html" class="px-3 py-1 rounded-lg bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/40 text-xs transition">
+                เทรด
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('total-portfolio').textContent = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderHistory() {
+      document.getElementById('history-rows').innerHTML = historyData.map(h => {
+        const isBuy = h.side === 'BUY';
+        return `
+          <tr class="hover:bg-zinc-900/40 transition">
+            <td class="py-3.5 px-4 text-zinc-400">${h.time}</td>
+            <td class="py-3.5 px-4 text-white font-semibold">${h.pair}</td>
+            <td class="py-3.5 px-4 ${isBuy ? 'text-emerald-400' : 'text-red-500'} font-semibold">${h.side}</td>
+            <td class="py-3.5 px-4 text-zinc-200">${h.price}</td>
+            <td class="py-3.5 px-4 text-zinc-300">${h.qty}</td>
+            <td class="py-3.5 px-4 text-zinc-400">${h.fee}</td>
+            <td class="py-3.5 px-4 text-right text-emerald-400 font-sans">${h.status}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openActionBox(type) {
+      mode = type;
+      document.getElementById('action-panel').classList.remove('hidden');
+      document.getElementById('action-title').textContent = type === 'deposit' ? 'ฝากสินทรัพย์ USDT เข้าพอร์ต' : 'ถอนสินทรัพย์ USDT ออกจากพอร์ต';
+      document.getElementById('action-msg').textContent = '';
+      document.getElementById('action-amount').value = '';
+    }
+
+    function closeActionBox() {
+      document.getElementById('action-panel').classList.add('hidden');
+    }
+
+    function confirmAction() {
+      const amt = parseFloat(document.getElementById('action-amount').value);
+      const usdtAsset = assets[0];
+      if (!amt || amt <= 0) {
+        document.getElementById('action-msg').textContent = 'กรุณาระบุจำนวน USDT ให้ถูกต้อง';
+        return;
+      }
+      if (mode === 'deposit') {
+        usdtAsset.amount += amt;
+        document.getElementById('action-msg').textContent = `เพิ่มยอด +${amt.toFixed(2)} USDT เรียบร้อยแล้ว`;
+      } else {
+        if (amt > usdtAsset.amount) {
+          document.getElementById('action-msg').textContent = 'ยอด USDT คงเหลือไม่เพียงพอสำหรับการถอน';
+          return;
+        }
+        usdtAsset.amount -= amt;
+        document.getElementById('action-msg').textContent = `ทำรายการถอน -${amt.toFixed(2)} USDT เรียบร้อยแล้ว`;
+      }
+      renderWallet();
+    }
+
+    initUser();
+    renderWallet();
+    renderHistory();
+  </script>
+</body>
+</html>
