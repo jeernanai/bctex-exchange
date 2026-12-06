@@ -48,49 +48,127 @@
   </header>
 
   <main class="mx-auto max-w-6xl px-3 sm:px-4 py-6 space-y-6">
-    <!-- Portfolio Summary Card -->
+    <!-- Overview Card -->
     <section class="rounded-2xl border border-red-950/80 bg-[#11080a] p-5 sm:p-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p data-i18n="estValue" class="text-xs uppercase tracking-wider text-gray-400">มูลค่ารวมโดยประมาณ</p>
+          <div class="flex items-center gap-2">
+            <p data-i18n="estValue" class="text-xs uppercase tracking-wider text-gray-400">มูลค่ารวมโดยประมาณ</p>
+            <button type="button" onclick="toggleHideBalances()" id="btn-eye" class="text-xs text-gray-400 hover:text-white" title="Toggle balance">
+              👁
+            </button>
+          </div>
           <div class="mt-1 flex items-baseline gap-2">
             <span id="total-usdt" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0.00</span>
             <span class="text-sm font-semibold text-[#DC2626]">USDT</span>
           </div>
-          <p data-i18n="subNote" class="mt-1 text-xs text-gray-400">ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ</p>
+          <p id="wallet-id-line" class="mt-1.5 text-xs text-gray-400 tabular-nums">
+            รหัสกระเป๋าส่วนตัว: <span id="personal-wallet-id" class="font-semibold text-red-300">BCTEX-8F92A4C1</span>
+          </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openActionMsg('deposit')" data-i18n="actDeposit" class="rounded-xl bg-[#DC2626] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-red-500 transition">ฝาก</button>
-          <button type="button" onclick="openActionMsg('withdraw')" data-i18n="actWithdraw" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:border-red-600 transition">ถอน</button>
-          <button type="button" onclick="openActionMsg('transfer')" data-i18n="actTransfer" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:border-red-600 transition">โอน</button>
+          <button type="button" onclick="openPanel('deposit')" data-i18n="actDeposit" class="rounded-xl bg-[#DC2626] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-red-500 transition">ฝาก</button>
+          <button type="button" onclick="openPanel('withdraw')" data-i18n="actWithdraw" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:border-red-600 transition">ถอน</button>
+          <button type="button" onclick="openPanel('transfer')" data-i18n="actTransfer" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:border-red-600 transition">โอน</button>
           <a href="trade.html" data-i18n="actTrade" class="rounded-xl border border-red-700/70 bg-red-950/40 px-4 py-2 text-xs sm:text-sm font-semibold text-red-300 hover:bg-red-900/40 transition">เทรด</a>
         </div>
       </div>
 
-      <p id="wallet-action-note" class="mt-3 text-xs text-red-300 min-h-[1rem]"></p>
-
-      <div class="mt-4">
+      <!-- Allocation Bar -->
+      <div class="mt-5">
         <div class="flex items-center justify-between text-xs text-gray-400 mb-2">
           <span data-i18n="lblAllocation">สัดส่วนสินทรัพย์</span>
-          <span id="asset-count-label">20 เหรียญ</span>
+          <span id="asset-count-label" class="tabular-nums">20 เหรียญ</span>
         </div>
-        <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#1f1013] flex">
-          <div class="h-full bg-[#DC2626]" style="width: 45%"></div>
-          <div class="h-full bg-red-400" style="width: 30%"></div>
-          <div class="h-full bg-rose-900" style="width: 25%"></div>
+        <div id="allocation-bar" class="h-2.5 w-full overflow-hidden rounded-full bg-[#1f1013] flex">
+          <div class="h-full bg-[#DC2626]" style="width: 100%"></div>
         </div>
+      </div>
+
+      <!-- Deposit / Withdraw / Transfer Drawer Panel -->
+      <div id="action-drawer" class="hidden mt-5 rounded-xl border border-red-900/70 bg-[#090405] p-4 space-y-4">
+        <div class="flex items-center justify-between border-b border-red-950/70 pb-2">
+          <h2 id="drawer-title" class="text-sm font-bold text-white">ฝากเหรียญ</h2>
+          <button type="button" onclick="closePanel()" class="text-xs text-gray-400 hover:text-white">✕</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="drawer-coin" data-i18n="lblSelectCoin" class="block text-xs text-gray-400 mb-1">เลือกเหรียญ</label>
+            <select id="drawer-coin" onchange="syncDrawerAddress()" class="w-full rounded-xl border border-red-900/70 bg-[#11080a] px-3 py-2 text-sm font-semibold text-white focus:border-[#DC2626] focus:outline-none"></select>
+          </div>
+          <div>
+            <label for="drawer-network" data-i18n="lblNetwork" class="block text-xs text-gray-400 mb-1">เครือข่าย</label>
+            <select id="drawer-network" onchange="syncDrawerAddress()" class="w-full rounded-xl border border-red-900/70 bg-[#11080a] px-3 py-2 text-sm font-semibold text-white focus:border-[#DC2626] focus:outline-none">
+              <option value="ERC20">ERC20</option>
+              <option value="BEP20">BEP20</option>
+              <option value="TRC20">TRC20</option>
+              <option value="SOL">Solana</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Deposit Address Box -->
+        <div id="deposit-box" class="space-y-2">
+          <div data-i18n="lblDepositAddr" class="text-xs text-gray-400">เลขกระเป๋าสำหรับฝากรับเหรียญ</div>
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-red-900/60 bg-[#11080a] px-3 py-2.5">
+            <code id="deposit-address-text" class="text-xs sm:text-sm font-mono text-emerald-300 break-all">--</code>
+            <button type="button" onclick="copyDepositAddr()" data-i18n="btnCopy" class="shrink-0 rounded-lg bg-[#DC2626] px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500">คัดลอก</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <input id="sim-deposit-amt" type="number" step="any" min="0.01" placeholder="จำนวนเหรียญที่ต้องการเพิ่มยอด" class="rounded-lg border border-red-900/70 bg-[#11080a] px-3 py-1.5 text-xs text-white focus:border-[#DC2626] focus:outline-none tabular-nums" />
+            <button type="button" onclick="simulateDeposit()" data-i18n="btnAddBalance" class="rounded-lg border border-emerald-700/70 bg-emerald-950/40 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-900/40">เพิ่มยอดเข้ากระเป๋า</button>
+          </div>
+        </div>
+
+        <!-- Withdraw / Transfer Box -->
+        <div id="withdraw-box" class="hidden space-y-3">
+          <div>
+            <label for="withdraw-to-addr" data-i18n="lblToAddr" class="block text-xs text-gray-400 mb-1">เลขกระเป๋าปลายทาง / รหัสผู้รับ</label>
+            <input id="withdraw-to-addr" type="text" placeholder="0x... หรือ T... หรือ BCTEX-..." class="w-full rounded-xl border border-red-900/70 bg-[#11080a] px-3 py-2 text-sm text-white focus:border-[#DC2626] focus:outline-none" />
+          </div>
+          <div>
+            <label for="withdraw-amt" data-i18n="lblAmount" class="block text-xs text-gray-400 mb-1">จำนวนเหรียญ</label>
+            <input id="withdraw-amt" type="number" step="any" min="0.0001" placeholder="0.00" class="w-full rounded-xl border border-red-900/70 bg-[#11080a] px-3 py-2 text-sm text-white focus:border-[#DC2626] focus:outline-none tabular-nums" />
+          </div>
+          <button type="button" onclick="submitWithdraw()" id="drawer-submit-btn" class="rounded-xl bg-[#DC2626] px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-red-500 transition">
+            ยืนยันการถอน
+          </button>
+        </div>
+
+        <p id="drawer-feedback" class="text-xs text-emerald-400 min-h-[1rem]"></p>
       </div>
     </section>
 
-    <!-- Individual Coin Balances List -->
+    <!-- Individual Coin List -->
     <section class="rounded-2xl border border-red-950/80 bg-[#11080a] overflow-hidden">
-      <div class="flex items-center justify-between border-b border-red-950/70 px-5 py-4">
-        <h1 data-i18n="walletTitle" class="text-lg font-bold text-white">กระเป๋าเหรียญรายตัว</h1>
-        <span data-i18n="colRight" class="text-xs text-gray-400">ยอดคงเหลือ / มูลค่า</span>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-red-950/70 px-4 sm:px-5 py-4">
+        <div class="flex items-center gap-3">
+          <h1 data-i18n="walletTitle" class="text-lg font-bold text-white">กระเป๋าเหรียญรายตัว</h1>
+          <span id="visible-coins-badge" class="rounded-md bg-red-950/70 px-2 py-0.5 text-xs font-semibold text-red-300 tabular-nums">20</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <input id="coin-search" type="text" oninput="renderWallet()" placeholder="ค้นหาเหรียญ..." class="rounded-lg border border-red-900/70 bg-[#090405] px-2.5 py-1.5 text-xs text-white placeholder-gray-500 focus:border-[#DC2626] focus:outline-none w-32 sm:w-44" />
+          <button type="button" id="btn-hide-zero" onclick="toggleHideZero()" class="rounded-lg border border-red-900/70 bg-[#090405] px-2.5 py-1.5 font-semibold text-gray-300 hover:text-white">
+            ซ่อนยอด 0
+          </button>
+          <button type="button" onclick="resetHiddenCoins()" class="rounded-lg border border-red-900/70 bg-[#090405] px-2.5 py-1.5 font-semibold text-red-300 hover:text-white">
+            แสดงครบ 20 เหรียญ
+          </button>
+        </div>
       </div>
 
       <div id="wallet-list" class="divide-y divide-red-950/50"></div>
+    </section>
+
+    <!-- Recent Wallet Activity -->
+    <section class="rounded-2xl border border-red-950/80 bg-[#11080a] p-4 sm:p-5 space-y-2">
+      <h2 data-i18n="txTitle" class="text-sm font-bold text-white">รายการฝาก-ถอนล่าสุด</h2>
+      <div id="tx-history" class="text-xs text-gray-400 divide-y divide-red-950/40">
+        <div data-i18n="noTx" class="py-2">ยังไม่มีรายการฝากหรือถอน</div>
+      </div>
     </section>
   </main>
 
@@ -102,18 +180,28 @@
         navWallet: 'กระเป๋าเงิน',
         navRegister: 'สมัครสมาชิก',
         estValue: 'มูลค่ารวมโดยประมาณ',
-        subNote: 'ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ',
+        lblAllocation: 'สัดส่วนสินทรัพย์',
+        assetCount: 👎 => `${n} เหรียญ`,
         actDeposit: 'ฝาก',
         actWithdraw: 'ถอน',
         actTransfer: 'โอน',
         actTrade: 'เทรด',
-        lblAllocation: 'สัดส่วนสินทรัพย์',
-        assetCount: 👎 => `${n} เหรียญ`,
+        lblSelectCoin: 'เลือกเหรียญ',
+        lblNetwork: 'เครือข่าย',
+        lblDepositAddr: 'เลขกระเป๋าสำหรับฝากรับเหรียญ',
+        btnCopy: 'คัดลอก',
+        btnAddBalance: 'เพิ่มยอดเข้ากระเป๋า',
+        lblToAddr: 'เลขกระเป๋าปลายทาง / รหัสผู้รับ',
+        lblAmount: 'จำนวนเหรียญ',
         walletTitle: 'กระเป๋าเหรียญรายตัว',
-        colRight: 'ยอดคงเหลือ / มูลค่า',
-        msgDeposit: 'เลือกเหรียญที่ต้องการฝากในรายการด้านล่างเพื่อดำเนินการ',
-        msgWithdraw: 'ตรวจสอบยอดคงเหลือของเหรียญก่อนทำรายการถอน',
-        msgTransfer: 'พร้อมโอนย้ายสินทรัพย์ระหว่างกระเป๋าในระบบ'
+        txTitle: 'รายการฝาก-ถอนล่าสุด',
+        noTx: 'ยังไม่มีรายการฝากหรือถอน',
+        copied: 'คัดลอกเลขกระเป๋าแล้ว',
+        addedAmt: (amt, sym) => `เพิ่มยอด ${amt} ${sym} เข้ากระเป๋าแล้ว`,
+        errAmt: 'กรุณากรอกจำนวนเหรียญให้ถูกต้อง',
+        errAddr: 'กรุณากรอกเลขกระเป๋าปลายทาง',
+        errLowBal: 'ยอดคงเหลือไม่เพียงพอ',
+        sentTx: (mode, amt, sym, addr) => `บันทึก${mode} ${amt} ${sym} ไปยัง ${addr} แล้ว`
       },
       en: {
         navHome: 'Home',
@@ -121,18 +209,28 @@
         navWallet: 'Wallet',
         navRegister: 'Sign Up',
         estValue: 'Est. Total Value',
-        subNote: 'Balances grouped by individual asset',
+        lblAllocation: 'Allocation',
+        assetCount: 👎 => `${n} Assets`,
         actDeposit: 'Deposit',
         actWithdraw: 'Withdraw',
         actTransfer: 'Transfer',
         actTrade: 'Trade',
-        lblAllocation: 'Allocation',
-        assetCount: 👎 => `${n} Assets`,
+        lblSelectCoin: 'Select Asset',
+        lblNetwork: 'Network',
+        lblDepositAddr: 'Deposit Wallet Address',
+        btnCopy: 'Copy',
+        btnAddBalance: 'Credit Balance',
+        lblToAddr: 'Destination Address / Recipient ID',
+        lblAmount: 'Amount',
         walletTitle: 'Assets',
-        colRight: 'Balance / Value',
-        msgDeposit: 'Choose an asset from the list below to deposit.',
-        msgWithdraw: 'Check your available coin balance before withdrawing.',
-        msgTransfer: 'Ready to transfer assets across wallets.'
+        txTitle: 'Recent Activity',
+        noTx: 'No deposit or withdrawal records yet.',
+        copied: 'Wallet address copied.',
+        addedAmt: (amt, sym) => `Added ${amt} ${sym} to wallet.`,
+        errAmt: 'Please enter a valid amount.',
+        errAddr: 'Please enter a destination address.',
+        errLowBal: 'Insufficient balance.',
+        sentTx: (mode, amt, sym, addr) => `${mode} of ${amt} ${sym} to ${addr} recorded.`
       }
     };
 
@@ -156,21 +254,176 @@
       { symbol: 'UNI', name: 'Uniswap', balance: 0, price: 0, color: '#f43f5e' },
       { symbol: 'APT', name: 'Aptos', balance: 0, price: 0, color: '#14b8a6' },
       { symbol: 'PEPE', name: 'Pepe', balance: 0, price: 0, color: '#22c55e' },
-      { symbol: 'ETC', name: 'Ethereum Classic', balance: 0, price: 0, color: '#34d399' }
+      { symbol: 'SHIB', name: 'Shiba Inu', balance: 0, price: 0, color: '#f97316' }
     ];
 
     let currentLang = localStorage.getItem('bctex_lang') || 'th';
+    let hideZero = false;
+    let hideBalances = false;
+    let manuallyHidden = new Set();
+    let drawerMode = 'deposit';
+    let txRecords = [];
 
-    function coinIconUrl(symbol) {
-      return `https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/128/color/${symbol.toLowerCase()}.png`;
+    function renderCoinSvg(coin) {
+      return `
+        <svg viewBox="0 0 36 36" class="h-9 w-9 shrink-0">
+          <circle cx="18" cy="18" r="17" fill="${coin.color}28" stroke="${coin.color}" stroke-width="1.5" />
+          <text x="18" y="21.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="Prompt, sans-serif">
+            ${coin.symbol}
+          </text>
+        </svg>
+      `;
     }
 
-    function openActionMsg(type) {
+    function getAddressForCoin(symbol, net) {
+      if (net === 'TRC20') return `T${symbol}9xK4mP8vR2nL6wQ3zY7hJ5cD1${symbol.slice(0, 2)}`;
+      if (net === 'SOL') return `SoL${symbol}7qW2eR9tY4uI6oP1aS5dF8gH3jK`;
+      return `0x8F92A4C1${symbol}7749B20E551C90A4${net.slice(0, 2)}E8`;
+    }
+
+    function populateDrawerCoinSelect() {
+      const sel = document.getElementById('drawer-coin');
+      sel.innerHTML = COINS.map((c) => `<option value="${c.symbol}">${c.symbol} - ${c.name}</option>`).join('');
+    }
+
+    function openPanel(mode, preselectSymbol) {
+      drawerMode = mode;
       const t = I18N[currentLang];
-      const el = document.getElementById('wallet-action-note');
-      if (type === 'deposit') el.textContent = t.msgDeposit;
-      else if (type === 'withdraw') el.textContent = t.msgWithdraw;
-      else el.textContent = t.msgTransfer;
+      const drawer = document.getElementById('action-drawer');
+      drawer.classList.remove('hidden');
+      document.getElementById('drawer-feedback').textContent = '';
+
+      if (preselectSymbol) {
+        document.getElementById('drawer-coin').value = preselectSymbol;
+      }
+
+      const titleEl = document.getElementById('drawer-title');
+      const depBox = document.getElementById('deposit-box');
+      const wdrBox = document.getElementById('withdraw-box');
+      const subBtn = document.getElementById('drawer-submit-btn');
+
+      if (mode === 'deposit') {
+        titleEl.textContent = t.actDeposit;
+        depBox.classList.remove('hidden');
+        wdrBox.classList.add('hidden');
+        syncDrawerAddress();
+      } else if (mode === 'withdraw') {
+        titleEl.textContent = t.actWithdraw;
+        depBox.classList.add('hidden');
+        wdrBox.classList.remove('hidden');
+        subBtn.textContent = currentLang === 'th' ? 'ยืนยันการถอน' : 'Confirm Withdraw';
+      } else {
+        titleEl.textContent = t.actTransfer;
+        depBox.classList.add('hidden');
+        wdrBox.classList.remove('hidden');
+        subBtn.textContent = currentLang === 'th' ? 'ยืนยันการโอน' : 'Confirm Transfer';
+      }
+    }
+
+    function closePanel() {
+      document.getElementById('action-drawer').classList.add('hidden');
+    }
+
+    function syncDrawerAddress() {
+      const sym = document.getElementById('drawer-coin').value || 'USDT';
+      const net = document.getElementById('drawer-network').value || 'ERC20';
+      document.getElementById('deposit-address-text').textContent = getAddressForCoin(sym, net);
+    }
+
+    function copyDepositAddr() {
+      const t = I18N[currentLang];
+      const txt = document.getElementById('deposit-address-text').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      document.getElementById('drawer-feedback').textContent = `${t.copied} (${txt.slice(0, 12)}...)`;
+    }
+
+    function simulateDeposit() {
+      const t = I18N[currentLang];
+      const sym = document.getElementById('drawer-coin').value;
+      const amt = parseFloat(document.getElementById('sim-deposit-amt').value) || 0;
+      if (amt <= 0) {
+        document.getElementById('drawer-feedback').textContent = t.errAmt;
+        return;
+      }
+      const coin = COINS.find((c) => c.symbol === sym);
+      if (coin) {
+        coin.balance += amt;
+        manuallyHidden.delete(sym);
+      }
+      const addr = document.getElementById('deposit-address-text').textContent;
+      txRecords.unshift(`${new Date().toLocaleTimeString()} · +${amt} ${sym} (${addr.slice(0, 10)}...)`);
+      document.getElementById('sim-deposit-amt').value = '';
+      document.getElementById('drawer-feedback').textContent = t.addedAmt(amt, sym);
+      renderTx();
+      renderWallet();
+    }
+
+    function submitWithdraw() {
+      const t = I18N[currentLang];
+      const sym = document.getElementById('drawer-coin').value;
+      const toAddr = document.getElementById('withdraw-to-addr').value.trim();
+      const amt = parseFloat(document.getElementById('withdraw-amt').value) || 0;
+      const coin = COINS.find((c) => c.symbol === sym);
+
+      if (!toAddr) {
+        document.getElementById('drawer-feedback').textContent = t.errAddr;
+        return;
+      }
+      if (amt <= 0) {
+        document.getElementById('drawer-feedback').textContent = t.errAmt;
+        return;
+      }
+      if (!coin || coin.balance < amt) {
+        document.getElementById('drawer-feedback').textContent = t.errLowBal;
+        return;
+      }
+
+      coin.balance -= amt;
+      const modeLabel = drawerMode === 'withdraw' ? t.actWithdraw : t.actTransfer;
+      txRecords.unshift(`${new Date().toLocaleTimeString()} · ${modeLabel} -${amt} ${sym} → ${toAddr}`);
+      document.getElementById('withdraw-amt').value = '';
+      document.getElementById('drawer-feedback').textContent = t.sentTx(modeLabel, amt, sym, toAddr);
+      renderTx();
+      renderWallet();
+    }
+
+    function renderTx() {
+      const t = I18N[currentLang];
+      const el = document.getElementById('tx-history');
+      if (!txRecords.length) {
+        el.innerHTML = `<div class="py-2">${t.noTx}</div>`;
+        return;
+      }
+      el.innerHTML = txRecords.slice(0, 8).map((line) => `<div class="py-2 text-gray-200 tabular-nums">${line}</div>`).join('');
+    }
+
+    function toggleHideZero() {
+      hideZero = !hideZero;
+      const btn = document.getElementById('btn-hide-zero');
+      btn.className = hideZero
+        ? 'rounded-lg bg-[#DC2626] px-2.5 py-1.5 font-semibold text-white'
+        : 'rounded-lg border border-red-900/70 bg-[#090405] px-2.5 py-1.5 font-semibold text-gray-300 hover:text-white';
+      renderWallet();
+    }
+
+    function toggleHideBalances() {
+      hideBalances = !hideBalances;
+      renderWallet();
+    }
+
+    function hideCoin(sym) {
+      manuallyHidden.add(sym);
+      renderWallet();
+    }
+
+    function resetHiddenCoins() {
+      manuallyHidden.clear();
+      hideZero = false;
+      document.getElementById('coin-search').value = '';
+      document.getElementById('btn-hide-zero').className = 'rounded-lg border border-red-900/70 bg-[#090405] px-2.5 py-1.5 font-semibold text-gray-300 hover:text-white';
+      renderWallet();
     }
 
     function renderWallet() {
@@ -180,7 +433,6 @@
         const key = el.getAttribute('data-i18n');
         if (t[key]) el.textContent = t[key];
       });
-      document.getElementById('asset-count-label').textContent = t.assetCount(COINS.length);
 
       document.getElementById('btn-th').className = currentLang === 'th'
         ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white'
@@ -189,55 +441,90 @@
         ? 'rounded-md bg-[#DC2626] px-2 py-1 text-white'
         : 'rounded-md px-2 py-1 text-gray-300 hover:text-white';
 
-      const container = document.getElementById('wallet-list');
+      const q = (document.getElementById('coin-search').value || '').trim().toLowerCase();
       let totalUsdt = 0;
+      const values = COINS.map((c) => {
+        const v = c.balance * (c.symbol === 'USDT' ? 1 : c.price);
+        totalUsdt += v;
+        return { symbol: c.symbol, value: v, color: c.color };
+      });
 
-      container.innerHTML = COINS.map((coin) => {
+      document.getElementById('total-usdt').textContent = hideBalances ? '******' : totalUsdt.toFixed(2);
+
+      // Allocation bar segments
+      const bar = document.getElementById('allocation-bar');
+      if (totalUsdt > 0 && !hideBalances) {
+        const segs = values.filter((x) => x.value > 0);
+        bar.innerHTML = segs.map((s) => {
+          const pct = Math.max(2, (s.value / totalUsdt) * 100);
+          return `<div class="h-full" style="width:${pct}%; background-color:${s.color};"></div>`;
+        }).join('');
+      } else {
+        bar.innerHTML = `<div class="h-full bg-[#DC2626]" style="width: 100%"></div>`;
+      }
+
+      const filtered = COINS.filter((c) => {
+        if (manuallyHidden.has(c.symbol)) return false;
+        if (hideZero && c.balance <= 0) return false;
+        if (q && !c.symbol.toLowerCase().includes(q) && !c.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('asset-count-label').textContent = t.assetCount(filtered.length);
+      document.getElementById('visible-coins-badge').textContent = `${filtered.length} / ${COINS.length}`;
+
+      const listEl = document.getElementById('wallet-list');
+      listEl.innerHTML = filtered.map((coin) => {
         const val = coin.balance * (coin.symbol === 'USDT' ? 1 : coin.price);
-        totalUsdt += val;
         const pair = coin.symbol === 'USDT' ? 'BTCUSDT' : `${coin.symbol}USDT`;
+        const addrShort = getAddressForCoin(coin.symbol, 'ERC20').slice(0, 12) + '...';
 
         return `
           <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 hover:bg-red-950/20 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div
-                class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 overflow-hidden"
-                style="background-color: ${coin.color}26;"
-              >
-                <span class="text-[11px] font-extrabold text-white tracking-tight">${coin.symbol.slice(0, 4)}</span>
-                <img
-                  src="${coinIconUrl(coin.symbol)}"
-                  alt="${coin.symbol} logo"
-                  class="absolute inset-0 h-full w-full object-cover bg-[#11080a]"
-                  onerror="this.remove()"
-                />
-              </div>
+              ${renderCoinSvg(coin)}
               <div class="truncate">
-                <div class="text-sm font-bold text-white leading-tight">${coin.symbol}</div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-bold text-white leading-tight">${coin.symbol}</span>
+                  <span class="text-[11px] font-mono text-gray-400 hidden sm:inline">${addrShort}</span>
+                </div>
                 <div class="text-xs text-gray-400 truncate">${coin.name}</div>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
               <div class="text-right">
-                <div class="text-sm font-semibold text-white tabular-nums">${coin.balance.toFixed(4)}</div>
-                <div class="text-xs text-gray-400 tabular-nums">$${val.toFixed(2)}</div>
+                <div class="text-sm font-semibold text-white tabular-nums">${hideBalances ? '****' : coin.balance.toFixed(4)}</div>
+                <div class="text-xs text-gray-400 tabular-nums">${hideBalances ? '****' : `$${val.toFixed(2)}`}</div>
               </div>
+
+              <button
+                type="button"
+                onclick="openPanel('deposit', '${coin.symbol}')"
+                class="rounded-lg border border-red-900/70 bg-[#190a0d] px-2.5 py-1.5 text-xs font-semibold text-gray-200 hover:border-red-500 transition"
+              >${t.actDeposit}</button>
+
               <a
                 href="trade.html?symbol=${pair}"
-                class="rounded-lg border border-red-800/70 bg-[#190a0d] px-3 py-1.5 text-xs font-semibold text-red-300 hover:bg-[#DC2626] hover:text-white transition"
+                class="rounded-lg border border-red-800/70 bg-[#190a0d] px-2.5 py-1.5 text-xs font-semibold text-red-300 hover:bg-[#DC2626] hover:text-white transition"
               >${t.actTrade}</a>
+
+              <button
+                type="button"
+                onclick="hideCoin('${coin.symbol}')"
+                title="Hide coin"
+                class="rounded-lg px-1.5 py-1 text-xs text-gray-500 hover:text-red-300"
+              >✕</button>
             </div>
           </div>
         `;
       }).join('');
-
-      document.getElementById('total-usdt').textContent = totalUsdt.toFixed(2);
     }
 
     function setLang(lang) {
       currentLang = lang;
       localStorage.setItem('bctex_lang', lang);
+      renderTx();
       renderWallet();
     }
 
@@ -245,8 +532,8 @@
       try {
         const res = await fetch('https://api.binance.com/api/v3/ticker/price');
         if (!res.ok) return;
-        const data = await res.json();
-        const priceMap = new Map(data.map((item) => [item.symbol, parseFloat(item.price)]));
+        const rows = await res.json();
+        const priceMap = new Map(rows.map((item) => [item.symbol, parseFloat(item.price)]));
         COINS.forEach((coin) => {
           if (coin.symbol !== 'USDT') {
             const p = priceMap.get(`${coin.symbol}USDT`);
@@ -257,6 +544,9 @@
       } catch (_) {}
     }
 
+    populateDrawerCoinSelect();
+    syncDrawerAddress();
+    renderTx();
     renderWallet();
     syncPrices();
     setInterval(syncPrices, 5000);
