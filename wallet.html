@@ -3,252 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>กระเป๋าเงิน | BCTEX exchange</title>
+  <title>BCTEX exchange - Wallet</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Prompt', sans-serif;
       background-color: #070709;
-      color: #F4F4F5;
-    }
-    .luxury-card {
-      background: linear-gradient(145deg, #111115 0%, #0A0A0D 100%);
-      border: 1px solid rgba(220, 38, 38, 0.25);
+      color: #f9fafb;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
-
-  <!-- แถบเมนูด้านบน -->
-  <header class="sticky top-0 z-50 bg-[#09090B]/95 backdrop-blur border-b border-red-950/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2 shrink-0">
-        <img src="logo.png" alt="BCTEX exchange" class="h-10 w-auto object-contain" />
+<body class="min-h-screen bg-[#070709] text-gray-100">
+  <header class="sticky top-0 z-30 border-b border-red-950/70 bg-[#070709]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <a href="index.html" class="inline-flex flex-col leading-none select-none shrink-0">
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          BC<span class="text-[#DC2626]">TEX</span>
+        </span>
+        <span class="text-[11px] font-medium tracking-[0.2em] uppercase text-red-400 mt-0.5">
+          exchange
+        </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="index.html" class="text-zinc-300 hover:text-red-400 transition">หน้าแรก</a>
-        <a href="trade.html" class="text-zinc-300 hover:text-red-400 transition">กระดานเทรด Spot</a>
-        <a href="wallet.html" class="text-red-500 font-medium">กระเป๋าเงิน</a>
+      <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium">
+        <a href="index.html" data-i18n="navHome" class="text-gray-300 hover:text-white transition">หน้าแรก</a>
+        <a href="trade.html" data-i18n="navTrade" class="text-gray-300 hover:text-white transition">กระดานเทรด Spot</a>
+        <a href="wallet.html" data-i18n="navWallet" class="text-[#DC2626] font-semibold">กระเป๋าเงิน</a>
+        <a href="register.html" data-i18n="navRegister" class="rounded-lg bg-[#DC2626] px-3 py-1.5 text-white hover:bg-red-500 transition">สมัครสมาชิก</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="trade.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm bg-zinc-900 border border-zinc-800 text-zinc-200 hover:border-red-600/50 transition">
-          กระดานเทรด
-        </a>
-        <a href="register.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition">
-          บัญชีผู้ใช้
-        </a>
+      <div class="flex items-center rounded-lg border border-red-900/70 bg-[#12090b] p-0.5 text-xs font-semibold shrink-0">
+        <button type="button" id="btn-th" onclick="setLang('th')" class="rounded-md bg-[#DC2626] px-2.5 py-1 text-white">TH</button>
+        <button type="button" id="btn-en" onclick="setLang('en')" class="rounded-md px-2.5 py-1 text-gray-300 hover:text-white">EN</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
-
-    <!-- สรุปมูลค่าพอร์ต -->
-    <section class="luxury-card rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="space-y-1">
-        <div class="text-xs text-zinc-400">มูลค่าสินทรัพย์โดยประมาณ (Spot Wallet)</div>
-        <div class="flex items-baseline gap-2">
-          <span id="total-usdt" class="text-3xl sm:text-4xl font-mono font-bold text-white">0.00</span>
-          <span class="text-sm font-mono text-zinc-400">USDT</span>
-        </div>
-        <div class="text-xs text-emerald-400 font-mono">● คำนวณจากราคาตลาดสด Binance Global</div>
-      </div>
-
-      <div class="flex flex-wrap gap-3 w-full md:w-auto">
-        <button onclick="openActionModal('deposit', 'USDT')" class="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
-          ฝากเงิน (Deposit)
-        </button>
-        <button onclick="openActionModal('withdraw', 'USDT')" class="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm font-medium transition">
-          ถอนเงิน (Withdraw)
-        </button>
-      </div>
-    </section>
-
-    <!-- ตารางสินทรัพย์ในกระเป๋า (USDT + 20 เหรียญหลัก) -->
-    <section class="luxury-card rounded-2xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+  <main class="mx-auto max-w-6xl px-4 py-6 space-y-6">
+    <section class="rounded-2xl border border-red-950/80 bg-[#11080a] p-5 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-white">ยอดคงเหลือสินทรัพย์ (20 เหรียญหลัก + USDT)</h1>
-          <p class="text-xs text-zinc-400">เลือกเหรียญเพื่อฝาก ถอน หรือกดไปที่หน้าเทรดได้ทันที</p>
+          <p id="lbl-est-value" class="text-xs uppercase tracking-wider text-gray-400">มูลค่ารวมโดยประมาณ</p>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="total-usdt" class="text-3xl sm:text-4xl font-extrabold text-white tabular-nums">0.00</span>
+            <span class="text-sm font-semibold text-[#DC2626]">USDT</span>
+          </div>
+          <p id="lbl-sub-note" class="mt-1 text-xs text-gray-400">ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ</p>
         </div>
-        <input id="search-coin" type="text" placeholder="ค้นหาเหรียญ เช่น BTC, ETH..."
-          class="bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white outline-none w-full sm:w-64" />
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-i18n="actDeposit" class="rounded-xl bg-[#DC2626] px-4 py-2 text-sm font-semibold text-white hover:bg-red-500 transition">ฝาก</button>
+          <button type="button" data-i18n="actWithdraw" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-sm font-semibold text-gray-200 hover:border-red-600 transition">ถอน</button>
+          <button type="button" data-i18n="actTransfer" class="rounded-xl border border-red-900/70 bg-[#190b0e] px-4 py-2 text-sm font-semibold text-gray-200 hover:border-red-600 transition">โอน</button>
+          <a href="trade.html" data-i18n="actTrade" class="rounded-xl border border-red-700/70 bg-red-950/40 px-4 py-2 text-sm font-semibold text-red-300 hover:bg-red-900/40 transition">เทรด</a>
+        </div>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-zinc-800 text-zinc-400">
-              <th class="py-3 px-2">เหรียญ</th>
-              <th class="py-3 px-2 text-right">ราคาล่าสุด (USDT)</th>
-              <th class="py-3 px-2 text-right">ยอดคงเหลือ</th>
-              <th class="py-3 px-2 text-right">มูลค่า (USDT)</th>
-              <th class="py-3 px-2 text-right">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody id="wallet-rows" class="divide-y divide-zinc-900 font-mono"></tbody>
-        </table>
+      <div class="mt-5">
+        <div class="flex items-center justify-between text-xs text-gray-400 mb-2">
+          <span data-i18n="lblAllocation">สัดส่วนสินทรัพย์</span>
+          <span id="asset-count-label">20 เหรียญ</span>
+        </div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#1f1013] flex">
+          <div class="h-full bg-[#DC2626]" style="width: 45%"></div>
+          <div class="h-full bg-red-400" style="width: 30%"></div>
+          <div class="h-full bg-rose-900" style="width: 25%"></div>
+        </div>
       </div>
     </section>
 
+    <section class="rounded-2xl border border-red-950/80 bg-[#11080a] overflow-hidden">
+      <div class="flex items-center justify-between border-b border-red-950/70 px-5 py-4">
+        <h1 data-i18n="walletTitle" class="text-lg font-bold text-white">กระเป๋าเหรียญรายตัว</h1>
+        <span id="lbl-asset-col" class="text-xs text-gray-400">ยอดคงเหลือ / มูลค่า</span>
+      </div>
+
+      <div id="wallet-list" class="divide-y divide-red-950/50"></div>
+    </section>
   </main>
 
-  <!-- Modal ฝาก / ถอน -->
-  <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="luxury-card rounded-2xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="modal-title" class="text-lg font-bold text-white">ฝากสินทรัพย์</h3>
-        <button onclick="closeActionModal()" class="text-zinc-400 hover:text-white text-xl">&times;</button>
-      </div>
-      <div class="space-y-3 text-sm">
-        <div>
-          <label class="text-xs text-zinc-400">เลือกเหรียญ</label>
-          <select id="modal-coin" class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none"></select>
-        </div>
-        <div>
-          <label class="text-xs text-zinc-400">เครือข่าย (Network)</label>
-          <select class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none">
-            <option>BNB Smart Chain (BEP20)</option>
-            <option>TRON (TRC20)</option>
-            <option>Ethereum (ERC20)</option>
-            <option>Bitcoin / Native Network</option>
-          </select>
-        </div>
-        <div id="deposit-box" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-1">
-          <div class="text-xs text-zinc-400">ที่อยู่กระเป๋าสำหรับรับโอน (Wallet Address)</div>
-          <div class="font-mono text-xs text-red-400 break-all select-all">0x71C984A0B29F4E812C90D3B4419E82A10F88BCTEX</div>
-        </div>
-        <div id="withdraw-box" class="hidden space-y-2">
-          <div>
-            <label class="text-xs text-zinc-400">ที่อยู่กระเป๋าปลายทาง</label>
-            <input type="text" placeholder="วาง Wallet Address ปลายทาง" class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-          </div>
-          <div>
-            <label class="text-xs text-zinc-400">จำนวนที่ต้องการถอน</label>
-            <input type="number" placeholder="0.00" class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
-          </div>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeActionModal()" class="px-4 py-2 rounded-xl bg-zinc-900 text-zinc-300 text-xs">ปิดหน้าต่าง</button>
-        <button onclick="closeActionModal()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">ยืนยันรายการ</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="border-t border-zinc-900 bg-[#09090B] py-4 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
-      <div>&copy; 2026 BCTEX exchange • ระบบกระเป๋าเงินดิจิทัล</div>
-      <div class="flex items-center gap-5">
-        <a href="index.html" class="hover:text-zinc-300">หน้าแรก</a>
-        <a href="trade.html" class="hover:text-zinc-300">กระดานเทรด</a>
-        <a href="register.html" class="hover:text-zinc-300">สมัครสมาชิก</a>
-        <a href="wallet.html" class="text-red-500 font-medium">กระเป๋าเงิน</a>
-      </div>
-    </div>
-  </footer>
-
   <script>
-    const WALLET_COINS = [
-      { base: 'USDT', name: 'TetherUS', symbol: null, balance: 0 },
-      { base: 'BTC', name: 'Bitcoin', symbol: 'BTCUSDT', balance: 0 },
-      { base: 'ETH', name: 'Ethereum', symbol: 'ETHUSDT', balance: 0 },
-      { base: 'BNB', name: 'BNB', symbol: 'BNBUSDT', balance: 0 },
-      { base: 'SOL', name: 'Solana', symbol: 'SOLUSDT', balance: 0 },
-      { base: 'XRP', name: 'Ripple', symbol: 'XRPUSDT', balance: 0 },
-      { base: 'DOGE', name: 'Dogecoin', symbol: 'DOGEUSDT', balance: 0 },
-      { base: 'ADA', name: 'Cardano', symbol: 'ADAUSDT', balance: 0 },
-      { base: 'TRX', name: 'TRON', symbol: 'TRXUSDT', balance: 0 },
-      { base: 'AVAX', name: 'Avalanche', symbol: 'AVAXUSDT', balance: 0 },
-      { base: 'TON', name: 'Toncoin', symbol: 'TONUSDT', balance: 0 },
-      { base: 'SHIB', name: 'Shiba Inu', symbol: 'SHIBUSDT', balance: 0 },
-      { base: 'DOT', name: 'Polkadot', symbol: 'DOTUSDT', balance: 0 },
-      { base: 'LINK', name: 'Chainlink', symbol: 'LINKUSDT', balance: 0 },
-      { base: 'BCH', name: 'Bitcoin Cash', symbol: 'BCHUSDT', balance: 0 },
-      { base: 'NEAR', name: 'NEAR', symbol: 'NEARUSDT', balance: 0 },
-      { base: 'LTC', name: 'Litecoin', symbol: 'LTCUSDT', balance: 0 },
-      { base: 'UNI', name: 'Uniswap', symbol: 'UNIUSDT', balance: 0 },
-      { base: 'APT', name: 'Aptos', symbol: 'APTUSDT', balance: 0 },
-      { base: 'SUI', name: 'Sui', symbol: 'SUIUSDT', balance: 0 },
-      { base: 'PEPE', name: 'Pepe', symbol: 'PEPEUSDT', balance: 0 }
+    const I18N = {
+      th: {
+        navHome: 'หน้าแรก',
+        navTrade: 'กระดานเทรด Spot',
+        navWallet: 'กระเป๋าเงิน',
+        navRegister: 'สมัครสมาชิก',
+        estValue: 'มูลค่ารวมโดยประมาณ',
+        subNote: 'ยอดคงเหลือแยกตามแต่ละเหรียญในระบบ',
+        actDeposit: 'ฝาก',
+        actWithdraw: 'ถอน',
+        actTransfer: 'โอน',
+        actTrade: 'เทรด',
+        lblAllocation: 'สัดส่วนสินทรัพย์',
+        assetCount: 👎 => `${n} เหรียญ`,
+        walletTitle: 'กระเป๋าเหรียญรายตัว',
+        colRight: 'ยอดคงเหลือ / มูลค่า'
+      },
+      en: {
+        navHome: 'Home',
+        navTrade: 'Spot Trade',
+        navWallet: 'Wallet',
+        navRegister: 'Sign Up',
+        estValue: 'Est. Total Value',
+        subNote: 'Balances grouped by individual asset',
+        actDeposit: 'Deposit',
+        actWithdraw: 'Withdraw',
+        actTransfer: 'Transfer',
+        actTrade: 'Trade',
+        lblAllocation: 'Allocation',
+        assetCount: 👎 => `${n} Assets`,
+        walletTitle: 'Assets',
+        colRight: 'Balance / Value'
+      }
+    };
+
+    const COINS = [
+      { symbol: 'USDT', name: 'TetherUS', balance: 0, price: 1 },
+      { symbol: 'BTC', name: 'Bitcoin', balance: 0, price: 0 },
+      { symbol: 'ETH', name: 'Ethereum', balance: 0, price: 0 },
+      { symbol: 'BNB', name: 'BNB', balance: 0, price: 0 },
+      { symbol: 'SOL', name: 'Solana', balance: 0, price: 0 },
+      { symbol: 'XRP', name: 'Ripple', balance: 0, price: 0 },
+      { symbol: 'DOGE', name: 'Dogecoin', balance: 0, price: 0 },
+      { symbol: 'ADA', name: 'Cardano', balance: 0, price: 0 },
+      { symbol: 'TRX', name: 'TRON', balance: 0, price: 0 },
+      { symbol: 'AVAX', name: 'Avalanche', balance: 0, price: 0 },
+      { symbol: 'TON', name: 'Toncoin', balance: 0, price: 0 },
+      { symbol: 'LINK', name: 'Chainlink', balance: 0, price: 0 },
+      { symbol: 'DOT', name: 'Polkadot', balance: 0, price: 0 },
+      { symbol: 'SUI', name: 'Sui', balance: 0, price: 0 },
+      { symbol: 'LTC', name: 'Litecoin', balance: 0, price: 0 },
+      { symbol: 'NEAR', name: 'NEAR Protocol', balance: 0, price: 0 },
+      { symbol: 'UNI', name: 'Uniswap', balance: 0, price: 0 },
+      { symbol: 'APT', name: 'Aptos', balance: 0, price: 0 },
+      { symbol: 'PEPE', name: 'Pepe', balance: 0, price: 0 },
+      { symbol: 'ETC', name: 'Ethereum Classic', balance: 0, price: 0 }
     ];
 
-    let livePrices = { USDT: 1 };
+    let currentLang = localStorage.getItem('bctex_lang') || 'th';
 
-    function fmtPrice(v) {
-      const n = parseFloat(v);
-      if (n >= 1000) return n.toFixed(2);
-      if (n >= 1) return n.toFixed(4);
-      if (n >= 0.01) return n.toFixed(5);
-      return n.toFixed(8);
+    function coinIconUrl(symbol) {
+      return `https://assets.coincap.io/assets/icons/${symbol.toLowerCase()}@2x.png`;
     }
 
     function renderWallet() {
-      const kw = document.getElementById('search-coin').value.trim().toLowerCase();
-      let total = 0;
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      document.getElementById('lbl-est-value').textContent = t.estValue;
+      document.getElementById('lbl-sub-note').textContent = t.subNote;
+      document.getElementById('asset-count-label').textContent = t.assetCount(COINS.length);
+      document.getElementById('lbl-asset-col').textContent = t.colRight;
 
-      const rows = WALLET_COINS
-        .filter(c => c.base.toLowerCase().includes(kw) || c.name.toLowerCase().includes(kw))
-        .map(c => {
-          const price = c.base === 'USDT' ? 1 : (livePrices[c.symbol] || 0);
-          const val = c.balance * price;
-          total += val;
-          return `
-            <tr class="hover:bg-red-950/20 transition">
-              <td class="py-3 px-2 font-sans">
-                <div class="font-bold text-white">${c.base}</div>
-                <div class="text-xs text-zinc-400">${c.name}</div>
-              </td>
-              <td class="py-3 px-2 text-right text-zinc-200">${price ? fmtPrice(price) : '--'}</td>
-              <td class="py-3 px-2 text-right text-white">${c.balance.toFixed(4)}</td>
-              <td class="py-3 px-2 text-right text-zinc-300">${val.toFixed(2)}</td>
-              <td class="py-3 px-2 text-right font-sans space-x-1">
-                <button onclick="openActionModal('deposit','${c.base}')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200">ฝาก</button>
-                <button onclick="openActionModal('withdraw','${c.base}')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200">ถอน</button>
-                ${c.base !== 'USDT' ? `<a href="trade.html" class="inline-block px-2.5 py-1 rounded bg-red-600/90 hover:bg-red-600 text-xs text-white">เทรด</a>` : ''}
-              </td>
-            </tr>
-          `;
-        }).join('');
+      document.getElementById('btn-th').className = currentLang === 'th'
+        ? 'rounded-md bg-[#DC2626] px-2.5 py-1 text-white'
+        : 'rounded-md px-2.5 py-1 text-gray-300 hover:text-white';
+      document.getElementById('btn-en').className = currentLang === 'en'
+        ? 'rounded-md bg-[#DC2626] px-2.5 py-1 text-white'
+        : 'rounded-md px-2.5 py-1 text-gray-300 hover:text-white';
 
-      document.getElementById('wallet-rows').innerHTML = rows;
-      document.getElementById('total-usdt').textContent = total.toFixed(2);
+      const container = document.getElementById('wallet-list');
+      let totalUsdt = 0;
+
+      container.innerHTML = COINS.map((coin) => {
+        const val = coin.balance * (coin.symbol === 'USDT' ? 1 : coin.price);
+        totalUsdt += val;
+        const pair = coin.symbol === 'USDT' ? 'BTCUSDT' : `${coin.symbol}USDT`;
+        return `
+          <div class="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-red-950/20 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-red-900/60 bg-[#180a0d] overflow-hidden">
+                <span class="text-xs font-bold text-red-300">${coin.symbol.slice(0, 2)}</span>
+                <img
+                  src="${coinIconUrl(coin.symbol)}"
+                  alt="${coin.symbol}"
+                  class="absolute inset-0 h-full w-full object-cover"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div class="truncate">
+                <div class="text-sm font-bold text-white leading-tight">${coin.symbol}</div>
+                <div class="text-xs text-gray-400 truncate">${coin.name}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="text-right">
+                <div class="text-sm font-semibold text-white tabular-nums">${coin.balance.toFixed(4)}</div>
+                <div class="text-xs text-gray-400 tabular-nums">$${val.toFixed(2)}</div>
+              </div>
+              <a
+                href="trade.html?symbol=${pair}"
+                class="rounded-lg border border-red-800/70 bg-[#190a0d] px-3 py-1.5 text-xs font-semibold text-red-300 hover:bg-[#DC2626] hover:text-white transition"
+              >${t.actTrade}</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('total-usdt').textContent = totalUsdt.toFixed(2);
     }
 
-    async function fetchPrices() {
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('bctex_lang', lang);
+      renderWallet();
+    }
+
+    async function syncPrices() {
       try {
         const res = await fetch('https://api.binance.com/api/v3/ticker/price');
-        const list = await res.json();
-        list.forEach(item => { livePrices[item.symbol] = parseFloat(item.price); });
+        if (!res.ok) return;
+        const data = await res.json();
+        const priceMap = new Map(data.map((item) => [item.symbol, parseFloat(item.price)]));
+        COINS.forEach((coin) => {
+          if (coin.symbol !== 'USDT') {
+            const p = priceMap.get(`${coin.symbol}USDT`);
+            if (Number.isFinite(p)) coin.price = p;
+          }
+        });
         renderWallet();
-      } catch (e) {
-        renderWallet();
-      }
+      } catch (_) {}
     }
 
-    function openActionModal(type, coin) {
-      const modal = document.getElementById('action-modal');
-      const select = document.getElementById('modal-coin');
-      select.innerHTML = WALLET_COINS.map(c => `<option value="${c.base}" ${c.base === coin ? 'selected' : ''}>${c.base} - ${c.name}</option>`).join('');
-      document.getElementById('modal-title').textContent = type === 'deposit' ? 'ฝากสินทรัพย์ (Deposit)' : 'ถอนสินทรัพย์ (Withdraw)';
-      document.getElementById('deposit-box').classList.toggle('hidden', type !== 'deposit');
-      document.getElementById('withdraw-box').classList.toggle('hidden', type !== 'withdraw');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeActionModal() {
-      const modal = document.getElementById('action-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('search-coin').addEventListener('input', renderWallet);
-    fetchPrices();
-    setInterval(fetchPrices, 4000);
+    renderWallet();
+    syncPrices();
+    setInterval(syncPrices, 5000);
   </script>
 </body>
 </html>
