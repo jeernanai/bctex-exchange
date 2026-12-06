@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>กระดานเทรด Spot | BCTEX exchange</title>
+  <title>กระดานเทรด Spot (Live Binance) | BCTEX exchange</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -59,39 +59,56 @@
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 w-full space-y-4">
 
-    <!-- แถบหัวข้อคู่เหรียญและราคา 24 ชม. -->
+    <!-- แถบหัวข้อคู่เหรียญ (20 เหรียญหลัก) และราคาจริง 24 ชม. -->
     <section class="luxury-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
         <div>
           <select id="pair-select" onchange="changePair()" class="bg-zinc-950 border border-red-700/60 text-white font-bold text-base sm:text-lg rounded-xl px-3 py-1.5 focus:outline-none focus:border-red-500">
-            <option value="BCT/USDT">BCT/USDT</option>
-            <option value="BTC/USDT">BTC/USDT</option>
-            <option value="ETH/USDT">ETH/USDT</option>
+            <option value="BTCUSDT">BTC/USDT (Bitcoin)</option>
+            <option value="ETHUSDT">ETH/USDT (Ethereum)</option>
+            <option value="BNBUSDT">BNB/USDT (BNB)</option>
+            <option value="SOLUSDT">SOL/USDT (Solana)</option>
+            <option value="XRPUSDT">XRP/USDT (Ripple)</option>
+            <option value="DOGEUSDT">DOGE/USDT (Dogecoin)</option>
+            <option value="ADAUSDT">ADA/USDT (Cardano)</option>
+            <option value="TRXUSDT">TRX/USDT (TRON)</option>
+            <option value="AVAXUSDT">AVAX/USDT (Avalanche)</option>
+            <option value="TONUSDT">TON/USDT (Toncoin)</option>
+            <option value="SHIBUSDT">SHIB/USDT (Shiba Inu)</option>
+            <option value="DOTUSDT">DOT/USDT (Polkadot)</option>
+            <option value="LINKUSDT">LINK/USDT (Chainlink)</option>
+            <option value="BCHUSDT">BCH/USDT (Bitcoin Cash)</option>
+            <option value="NEARUSDT">NEAR/USDT (NEAR)</option>
+            <option value="LTCUSDT">LTC/USDT (Litecoin)</option>
+            <option value="UNIUSDT">UNI/USDT (Uniswap)</option>
+            <option value="APTUSDT">APT/USDT (Aptos)</option>
+            <option value="SUIUSDT">SUI/USDT (Sui)</option>
+            <option value="PEPEUSDT">PEPE/USDT (Pepe)</option>
           </select>
           <div class="text-[11px] text-zinc-400 mt-1 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            ออเดอร์วิ่งตลอด 24 ชม. • Fee 0.35%
+            <span id="conn-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="conn-text">ราคาจริง Binance Global Live • Fee 0.35%</span>
           </div>
         </div>
 
         <div>
-          <div id="last-price" class="text-2xl sm:text-3xl font-mono font-bold text-emerald-400">1.4850</div>
-          <div id="price-change" class="text-xs font-medium text-emerald-400">+4.62%</div>
+          <div id="last-price" class="text-2xl sm:text-3xl font-mono font-bold text-emerald-400">--</div>
+          <div id="price-change" class="text-xs font-medium text-emerald-400">--%</div>
         </div>
       </div>
 
       <div class="grid grid-cols-3 gap-4 sm:gap-6 text-xs">
         <div>
           <div class="text-zinc-500">24h High</div>
-          <div id="high-24h" class="font-mono text-zinc-200 mt-0.5">1.5420</div>
+          <div id="high-24h" class="font-mono text-zinc-200 mt-0.5">--</div>
         </div>
         <div>
           <div class="text-zinc-500">24h Low</div>
-          <div id="low-24h" class="font-mono text-zinc-200 mt-0.5">1.3910</div>
+          <div id="low-24h" class="font-mono text-zinc-200 mt-0.5">--</div>
         </div>
         <div>
           <div class="text-zinc-500">24h Vol(USDT)</div>
-          <div id="vol-24h" class="font-mono text-zinc-200 mt-0.5">4.82M</div>
+          <div id="vol-24h" class="font-mono text-zinc-200 mt-0.5">--</div>
         </div>
       </div>
     </section>
@@ -108,9 +125,9 @@
             <div class="flex items-center gap-1.5 text-xs">
               <span class="text-zinc-500 mr-1">Time:</span>
               <button onclick="setTF('5m', this)" class="tf-btn px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white">5m</button>
-              <button onclick="setTF('15m', this)" class="tf-btn px-2.5 py-1 rounded-lg bg-red-600 text-white font-medium">15m</button>
+              <button onclick="setTF('15m', this)" class="tf-btn px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white">15m</button>
               <button onclick="setTF('1h', this)" class="tf-btn px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white">1h</button>
-              <button onclick="setTF('4h', this)" class="tf-btn px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white">4h</button>
+              <button onclick="setTF('4h', this)" class="tf-btn px-2.5 py-1 rounded-lg bg-red-600 text-white font-medium">4h</button>
             </div>
 
             <div class="flex items-center gap-3 text-[11px] font-mono">
@@ -130,9 +147,9 @@
             <div class="flex flex-wrap items-center justify-between text-[11px] font-mono">
               <div class="flex items-center gap-3">
                 <span class="text-zinc-400 font-sans font-medium">RSI</span>
-                <span class="text-amber-400" id="rsi6-val">RSI(6): 54.20</span>
-                <span class="text-purple-400" id="rsi12-val">RSI(12): 51.80</span>
-                <span class="text-rose-400" id="rsi24-val">RSI(24): 49.60</span>
+                <span class="text-amber-400" id="rsi6-val">RSI(6): --</span>
+                <span class="text-purple-400" id="rsi12-val">RSI(12): --</span>
+                <span class="text-rose-400" id="rsi24-val">RSI(24): --</span>
               </div>
               <span class="text-[10px] text-zinc-500">Overbought 70 / Oversold 30</span>
             </div>
@@ -140,7 +157,7 @@
           </div>
         </section>
 
-        <!-- แผงส่งคำสั่งซื้อขายสำหรับสายเทรด (Buy / Sell + ปุ่ม 25% - 100%) -->
+        <!-- แผงส่งคำสั่งซื้อขาย (Buy / Sell + ปุ่ม 25% - 100%) -->
         <section class="luxury-card rounded-2xl p-4 space-y-4">
           <div class="flex items-center justify-between border-b border-zinc-800/80 pb-2.5">
             <div class="flex items-center gap-2">
@@ -156,7 +173,7 @@
             <!-- ฝั่งซื้อ (BUY) -->
             <div class="bg-zinc-950/70 border border-emerald-900/40 rounded-xl p-3.5 space-y-3">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-emerald-400 text-sm">ซื้อ (BUY <span class="coin-sym">BCT</span>)</span>
+                <span class="font-bold text-emerald-400 text-sm">ซื้อ (BUY <span class="coin-sym">BTC</span>)</span>
                 <span class="text-zinc-400">พร้อมใช้: <span id="avail-usdt" class="font-mono text-white">10,000.00</span> USDT</span>
               </div>
 
@@ -170,7 +187,6 @@
                 <input id="buy-usdt" type="number" step="any" oninput="calcBuyQty()" placeholder="0.00" class="w-full bg-zinc-900 border border-zinc-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none" />
               </div>
 
-              <!-- ปุ่มสัดส่วนเงิน 25% - 100% -->
               <div class="grid grid-cols-4 gap-1.5">
                 <button onclick="setBuyPercent(25)" class="py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300">25%</button>
                 <button onclick="setBuyPercent(50)" class="py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300">50%</button>
@@ -180,19 +196,19 @@
 
               <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
                 <span>เหรียญที่จะได้รับ (หัก Fee 0.35%):</span>
-                <span id="buy-est-coin" class="font-mono text-emerald-400 font-medium">0.0000</span>
+                <span id="buy-est-coin" class="font-mono text-emerald-400 font-medium">0.000000</span>
               </div>
 
               <button onclick="submitOrder('BUY')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
-                กดซื้อ <span class="coin-sym">BCT</span>
+                กดซื้อ <span class="coin-sym">BTC</span>
               </button>
             </div>
 
             <!-- ฝั่งขาย (SELL) -->
             <div class="bg-zinc-950/70 border border-red-900/40 rounded-xl p-3.5 space-y-3">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-red-500 text-sm">ขาย (SELL <span class="coin-sym">BCT</span>)</span>
-                <span class="text-zinc-400">เหรียญที่มี: <span id="avail-coin" class="font-mono text-white">1,500.0000</span> <span class="coin-sym">BCT</span></span>
+                <span class="font-bold text-red-500 text-sm">ขาย (SELL <span class="coin-sym">BTC</span>)</span>
+                <span class="text-zinc-400">เหรียญที่มี: <span id="avail-coin" class="font-mono text-white">0.050000</span> <span class="coin-sym">BTC</span></span>
               </div>
 
               <div>
@@ -201,11 +217,10 @@
               </div>
 
               <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">จำนวนเหรียญที่ขาย (<span class="coin-sym">BCT</span>)</label>
-                <input id="sell-qty" type="number" step="any" oninput="calcSellUsdt()" placeholder="0.0000" class="w-full bg-zinc-900 border border-zinc-800 focus:border-red-500 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none" />
+                <label class="block text-[11px] text-zinc-400 mb-1">จำนวนเหรียญที่ขาย (<span class="coin-sym">BTC</span>)</label>
+                <input id="sell-qty" type="number" step="any" oninput="calcSellUsdt()" placeholder="0.000000" class="w-full bg-zinc-900 border border-zinc-800 focus:border-red-500 rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none" />
               </div>
 
-              <!-- ปุ่มสัดส่วนเหรียญ 25% - 100% -->
               <div class="grid grid-cols-4 gap-1.5">
                 <button onclick="setSellPercent(25)" class="py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300">25%</button>
                 <button onclick="setSellPercent(50)" class="py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-mono text-zinc-300">50%</button>
@@ -219,7 +234,7 @@
               </div>
 
               <button onclick="submitOrder('SELL')" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition red-glow">
-                กดขาย <span class="coin-sym">BCT</span>
+                กดขาย <span class="coin-sym">BTC</span>
               </button>
             </div>
           </div>
@@ -229,25 +244,25 @@
 
       </div>
 
-      <!-- ฝั่งขวา (4 คอลัมน์): Order Book ที่วิ่งตลอด 24 ชม. -->
+      <!-- ฝั่งขวา (4 คอลัมน์): Order Book สดจาก Binance Global -->
       <div class="lg:col-span-4">
         <section class="luxury-card rounded-2xl p-4 h-full flex flex-col justify-between space-y-3">
           <div>
             <div class="flex items-center justify-between border-b border-zinc-800/80 pb-2.5 mb-3">
-              <h2 class="text-sm font-bold text-white">Order Book (วิ่งต่อเนื่อง 24 ชม.)</h2>
-              <span class="text-[11px] text-red-400 font-mono">Spread ~0.63%</span>
+              <h2 class="text-sm font-bold text-white">Order Book (Live Binance)</h2>
+              <span class="text-[11px] text-red-400 font-mono">Real-Time</span>
             </div>
 
             <!-- แถบสัดส่วนแรงซื้อ-ขาย -->
             <div class="space-y-1 mb-3">
               <div class="flex justify-between text-[11px] font-mono">
-                <span id="bid-ratio-txt" class="text-emerald-400">52.4%</span>
+                <span id="bid-ratio-txt" class="text-emerald-400">50.0%</span>
                 <span class="text-zinc-500">Bid / Ask</span>
-                <span id="ask-ratio-txt" class="text-red-500">47.6%</span>
+                <span id="ask-ratio-txt" class="text-red-500">50.0%</span>
               </div>
               <div class="w-full h-1.5 rounded-full bg-zinc-900 overflow-hidden flex">
-                <div id="bid-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 52.4%"></div>
-                <div id="ask-bar" class="bg-red-600 h-full transition-all duration-300" style="width: 47.6%"></div>
+                <div id="bid-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 50%"></div>
+                <div id="ask-bar" class="bg-red-600 h-full transition-all duration-300" style="width: 50%"></div>
               </div>
             </div>
 
@@ -262,7 +277,7 @@
 
             <!-- ราคาปัจจุบันคั่นกลาง -->
             <div class="my-2 py-2 px-3 rounded-xl bg-zinc-950 border border-red-900/40 flex items-center justify-between">
-              <span id="ob-mid-price" class="text-base font-mono font-bold text-emerald-400">1.4850</span>
+              <span id="ob-mid-price" class="text-base font-mono font-bold text-emerald-400">--</span>
               <span class="text-[11px] text-zinc-400">คลิกราคาเพื่อกรอก</span>
             </div>
 
@@ -271,8 +286,8 @@
           </div>
 
           <div class="pt-3 border-t border-zinc-900 flex items-center justify-between text-[11px] text-zinc-500">
-            <span>ระบบจับคู่: Auto Liquidity</span>
-            <span class="text-emerald-400">● Online 24/7</span>
+            <span>Feed: Binance Global API</span>
+            <span class="text-emerald-400">● Synced 24/7</span>
           </div>
         </section>
       </div>
@@ -283,7 +298,7 @@
   <!-- แถบนำทางด้านล่าง -->
   <footer class="border-t border-zinc-900 bg-[#09090B] py-3.5 px-4 mt-6">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
-      <div>&copy; 2026 BCTEX exchange • โซนกำไรสมดุล 0.20% - 0.35% (Fee 0.35%)</div>
+      <div>&copy; 2026 BCTEX exchange • เชื่อมต่อราคาจริง Binance Global (Fee 0.35%)</div>
       <div class="flex items-center gap-5">
         <a href="index.html" class="hover:text-zinc-300">หน้าแรก</a>
         <a href="trade.html" class="text-red-500 font-medium">กระดานเทรด</a>
@@ -295,41 +310,41 @@
 
   <script>
     const FEE_RATE = 0.0035; // ค่าธรรมเนียมเทรด 0.35%
-    let currentPair = 'BCT/USDT';
+    const BINANCE_REST = 'https://api.binance.com/api/v3';
+    let currentSymbol = 'BTCUSDT';
+    let currentInterval = '4h';
     let orderType = 'LIMIT';
-    let usdtBalance = 10000.00;
-    let coinBalance = 1500.0000;
+    let lastLivePrice = 0;
+    let candles = [];
 
-    const pairConfig = {
-      'BCT/USDT': { price: 1.4850, change: 4.62, high: 1.5420, low: 1.3910, vol: '4.82M', dec: 4 },
-      'BTC/USDT': { price: 94250.40, change: 1.85, high: 95800.00, low: 92100.50, vol: '1.24B', dec: 2 },
-      'ETH/USDT': { price: 3340.15, change: -0.74, high: 3425.00, low: 3280.00, vol: '680.5M', dec: 2 }
+    // พอร์ตจำลองแยกตาม 20 เหรียญหลัก
+    let usdtBalance = 10000.00;
+    const coinBalances = {
+      BTC: 0.0500, ETH: 0.5000, BNB: 2.0000, SOL: 5.0000, XRP: 500.0,
+      DOGE: 2000.0, ADA: 1000.0, TRX: 2500.0, AVAX: 15.00, TON: 80.00,
+      SHIB: 10000000, DOT: 50.00, LINK: 30.00, BCH: 1.000, NEAR: 60.00,
+      LTC: 5.000, UNI: 40.00, APT: 45.00, SUI: 150.0, PEPE: 20000000
     };
 
-    // สร้างข้อมูลแท่งเทียนเริ่มต้น 45 แท่ง
-    let candles = [];
-    function initCandles() {
-      const base = pairConfig[currentPair].price;
-      let prevClose = base * 0.97;
-      candles = [];
-      for (let i = 0; i < 45; i++) {
-        const vol = base * 0.008;
-        const open = prevClose;
-        const close = Math.max(0.0001, open + (Math.random() - 0.48) * vol);
-        const high = Math.max(open, close) + Math.random() * vol * 0.6;
-        const low = Math.min(open, close) - Math.random() * vol * 0.6;
-        candles.push({ open, high, low, close });
-        prevClose = close;
-      }
-      candles[candles.length - 1].close = base;
+    function formatPrice(val) {
+      if (val >= 1000) return val.toFixed(2);
+      if (val >= 1) return val.toFixed(4);
+      if (val >= 0.01) return val.toFixed(5);
+      return val.toFixed(8);
+    }
+
+    function formatVol(vol) {
+      if (vol >= 1e9) return (vol / 1e9).toFixed(2) + 'B';
+      if (vol >= 1e6) return (vol / 1e6).toFixed(2) + 'M';
+      if (vol >= 1e3) return (vol / 1e3).toFixed(2) + 'K';
+      return vol.toFixed(2);
     }
 
     function calcMA(period) {
       const res = [];
       for (let i = 0; i < candles.length; i++) {
-        if (i < period - 1) {
-          res.push(null);
-        } else {
+        if (i < period - 1) res.push(null);
+        else {
           let sum = 0;
           for (let j = 0; j < period; j++) sum += candles[i - j].close;
           res.push(sum / period);
@@ -341,10 +356,7 @@
     function calcRSI(period) {
       const res = [];
       for (let i = 0; i < candles.length; i++) {
-        if (i < period) {
-          res.push(50);
-          continue;
-        }
+        if (i < period) { res.push(50); continue; }
         let gains = 0, losses = 0;
         for (let j = i - period + 1; j <= i; j++) {
           const diff = candles[j].close - candles[j - 1].close;
@@ -363,36 +375,32 @@
     }
 
     function drawCharts() {
-      const dec = pairConfig[currentPair].dec;
+      if (!candles.length) return;
       const cCanvas = document.getElementById('candleChart');
       const cCtx = cCanvas.getContext('2d');
       cCanvas.width = cCanvas.parentElement.clientWidth;
       cCanvas.height = 260;
 
-      const minVal = Math.min(...candles.map(c => c.low)) * 0.998;
-      const maxVal = Math.max(...candles.map(c => c.high)) * 1.002;
+      const viewCandles = candles.slice(-50);
+      const minVal = Math.min(...viewCandles.map(c => c.low)) * 0.999;
+      const maxVal = Math.max(...viewCandles.map(c => c.high)) * 1.001;
       const range = (maxVal - minVal) || 1;
 
       cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
 
-      // เส้นตารางแนวนอน
       cCtx.strokeStyle = 'rgba(255,255,255,0.05)';
       cCtx.lineWidth = 1;
       for (let g = 0; g <= 4; g++) {
         const y = (cCanvas.height / 4) * g;
-        cCtx.beginPath();
-        cCtx.moveTo(0, y);
-        cCtx.lineTo(cCanvas.width, y);
-        cCtx.stroke();
+        cCtx.beginPath(); cCtx.moveTo(0, y); cCtx.lineTo(cCanvas.width, y); cCtx.stroke();
       }
 
-      const stepX = (cCanvas.width - 65) / candles.length;
+      const stepX = (cCanvas.width - 70) / viewCandles.length;
       const candleW = Math.max(3, stepX * 0.62);
       const toY = (val) => cCanvas.height - 15 - ((val - minVal) / range) * (cCanvas.height - 30);
 
-      // วาดแท่งเทียน
-      candles.forEach((c, idx) => {
-        const x = 10 + idx * stepX + stepX / 2;
+      viewCandles.forEach((c, idx) => {
+        const x = 8 + idx * stepX + stepX / 2;
         const isBull = c.close >= c.open;
         const color = isBull ? '#10B981' : '#EF4444';
 
@@ -409,7 +417,10 @@
         cCtx.fillRect(x - candleW / 2, Math.min(yOpen, yClose), candleW, h);
       });
 
-      // วาดเส้น MA(7), MA(25), MA(99)
+      const ma7All = calcMA(7).slice(-50);
+      const ma25All = calcMA(25).slice(-50);
+      const ma99All = calcMA(99).slice(-50);
+
       const drawLine = (arr, color) => {
         cCtx.strokeStyle = color;
         cCtx.lineWidth = 1.4;
@@ -417,7 +428,7 @@
         let started = false;
         arr.forEach((v, idx) => {
           if (v === null) return;
-          const x = 10 + idx * stepX + stepX / 2;
+          const x = 8 + idx * stepX + stepX / 2;
           const y = toY(v);
           if (!started) { cCtx.moveTo(x, y); started = true; }
           else cCtx.lineTo(x, y);
@@ -425,26 +436,23 @@
         cCtx.stroke();
       };
 
-      const ma7 = calcMA(7);
-      const ma25 = calcMA(25);
-      const ma99 = calcMA(99);
-      drawLine(ma7, '#FBBF24');
-      drawLine(ma25, '#E879F9');
-      drawLine(ma99, '#38BDF8');
+      drawLine(ma7All, '#FBBF24');
+      drawLine(ma25All, '#E879F9');
+      drawLine(ma99All, '#38BDF8');
 
-      const lastIdx = candles.length - 1;
-      document.getElementById('ma7-label').textContent = `MA(7): ${(ma7[lastIdx] || candles[lastIdx].close).toFixed(dec)}`;
-      document.getElementById('ma25-label').textContent = `MA(25): ${(ma25[lastIdx] || candles[lastIdx].close).toFixed(dec)}`;
-      document.getElementById('ma99-label').textContent = `MA(99): ${(ma99[lastIdx] || candles[lastIdx].close).toFixed(dec)}`;
+      const lastIdx = viewCandles.length - 1;
+      const lastClose = viewCandles[lastIdx].close;
+      document.getElementById('ma7-label').textContent = `MA(7): ${formatPrice(ma7All[lastIdx] || lastClose)}`;
+      document.getElementById('ma25-label').textContent = `MA(25): ${formatPrice(ma25All[lastIdx] || lastClose)}`;
+      document.getElementById('ma99-label').textContent = `MA(99): ${formatPrice(ma99All[lastIdx] || lastClose)}`;
 
-      // วาดกราฟ RSI ด้านล่าง
+      // กราฟ RSI ด้านล่าง
       const rCanvas = document.getElementById('rsiChart');
       const rCtx = rCanvas.getContext('2d');
       rCanvas.width = rCanvas.parentElement.clientWidth - 20;
       rCanvas.height = 90;
       rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
 
-      // เส้นระดับ 70 และ 30
       const y70 = rCanvas.height - (70 / 100) * rCanvas.height;
       const y30 = rCanvas.height - (30 / 100) * rCanvas.height;
       rCtx.strokeStyle = 'rgba(239, 68, 68, 0.25)';
@@ -454,9 +462,9 @@
       rCtx.beginPath(); rCtx.moveTo(0, y30); rCtx.lineTo(rCanvas.width, y30); rCtx.stroke();
       rCtx.setLineDash([]);
 
-      const rsi6 = calcRSI(6);
-      const rsi12 = calcRSI(12);
-      const rsi24 = calcRSI(24);
+      const rsi6 = calcRSI(6).slice(-50);
+      const rsi12 = calcRSI(12).slice(-50);
+      const rsi24 = calcRSI(24).slice(-50);
 
       const drawRsiLine = (arr, color) => {
         rCtx.strokeStyle = color;
@@ -480,48 +488,120 @@
       document.getElementById('rsi24-val').textContent = `RSI(24): ${rsi24[lastIdx].toFixed(2)}`;
     }
 
-    function renderOrderBook() {
-      const cfg = pairConfig[currentPair];
-      const p = cfg.price;
-      const dec = cfg.dec;
-      const step = p * 0.0012;
-
-      let asksHtml = '';
-      for (let i = 6; i >= 1; i--) {
-        const askP = (p + step * i).toFixed(dec);
-        const qty = (Math.random() * 800 + 50).toFixed(2);
-        const total = (askP * qty).toFixed(2);
-        asksHtml += `
-          <div onclick="pickPrice('${askP}')" class="grid grid-cols-3 py-1 px-1 rounded hover:bg-red-950/30 cursor-pointer">
-            <span class="text-red-500">${askP}</span>
-            <span class="text-right text-zinc-300">${qty}</span>
-            <span class="text-right text-zinc-500">${total}</span>
-          </div>
-        `;
+    async function fetchKlines() {
+      try {
+        const res = await fetch(`${BINANCE_REST}/klines?symbol=${currentSymbol}&interval=${currentInterval}&limit=120`);
+        const data = await res.json();
+        candles = data.map(d => ({
+          open: parseFloat(d[1]),
+          high: parseFloat(d[2]),
+          low: parseFloat(d[3]),
+          close: parseFloat(d[4])
+        }));
+        drawCharts();
+      } catch (e) {
+        console.error('Kline fetch error:', e);
       }
-      document.getElementById('asks-list').innerHTML = asksHtml;
+    }
 
-      let bidsHtml = '';
-      for (let i = 1; i <= 6; i++) {
-        const bidP = Math.max(0.0001, p - step * i).toFixed(dec);
-        const qty = (Math.random() * 800 + 50).toFixed(2);
-        const total = (bidP * qty).toFixed(2);
-        bidsHtml += `
-          <div onclick="pickPrice('${bidP}')" class="grid grid-cols-3 py-1 px-1 rounded hover:bg-emerald-950/30 cursor-pointer">
-            <span class="text-emerald-400">${bidP}</span>
-            <span class="text-right text-zinc-300">${qty}</span>
-            <span class="text-right text-zinc-500">${total}</span>
-          </div>
-        `;
+    async function fetchLiveTickerAndBook() {
+      try {
+        const [tickerRes, depthRes] = await Promise.all([
+          fetch(`${BINANCE_REST}/ticker/24hr?symbol=${currentSymbol}`),
+          fetch(`${BINANCE_REST}/depth?symbol=${currentSymbol}&limit=6`)
+        ]);
+
+        const ticker = await tickerRes.json();
+        const depth = await depthRes.json();
+
+        const price = parseFloat(ticker.lastPrice);
+        const pct = parseFloat(ticker.priceChangePercent);
+        const high = parseFloat(ticker.highPrice);
+        const low = parseFloat(ticker.lowPrice);
+        const vol = parseFloat(ticker.quoteVolume);
+
+        lastLivePrice = price;
+        const formattedPrice = formatPrice(price);
+        const isUp = pct >= 0;
+
+        const pEl = document.getElementById('last-price');
+        pEl.textContent = formattedPrice;
+        pEl.className = `text-2xl sm:text-3xl font-mono font-bold ${isUp ? 'text-emerald-400' : 'text-red-500'}`;
+
+        const midEl = document.getElementById('ob-mid-price');
+        midEl.textContent = formattedPrice;
+        midEl.className = `text-base font-mono font-bold ${isUp ? 'text-emerald-400' : 'text-red-500'}`;
+
+        const chgEl = document.getElementById('price-change');
+        chgEl.textContent = `${isUp ? '+' : ''}${pct.toFixed(2)}%`;
+        chgEl.className = `text-xs font-medium ${isUp ? 'text-emerald-400' : 'text-red-500'}`;
+
+        document.getElementById('high-24h').textContent = formatPrice(high);
+        document.getElementById('low-24h').textContent = formatPrice(low);
+        document.getElementById('vol-24h').textContent = formatVol(vol);
+
+        if (!document.getElementById('buy-price').value) {
+          document.getElementById('buy-price').value = formattedPrice;
+          document.getElementById('sell-price').value = formattedPrice;
+        }
+
+        // อัปเดตแท่งเทียนล่าสุดตามราคาสด
+        if (candles.length) {
+          const lastC = candles[candles.length - 1];
+          lastC.close = price;
+          lastC.high = Math.max(lastC.high, price);
+          lastC.low = Math.min(lastC.low, price);
+          drawCharts();
+        }
+
+        // อัปเดต Order Book จริงจาก Binance
+        let totalBidQty = 0, totalAskQty = 0;
+        const asksReversed = [...depth.asks].reverse();
+        document.getElementById('asks-list').innerHTML = asksReversed.map(a => {
+          const p = parseFloat(a[0]);
+          const q = parseFloat(a[1]);
+          totalAskQty += q;
+          return `
+            <div onclick="pickPrice('${formatPrice(p)}')" class="grid grid-cols-3 py-1 px-1 rounded hover:bg-red-950/30 cursor-pointer">
+              <span class="text-red-500">${formatPrice(p)}</span>
+              <span class="text-right text-zinc-300">${q >= 100 ? q.toFixed(1) : q.toFixed(4)}</span>
+              <span class="text-right text-zinc-500">${(p * q).toFixed(1)}</span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('bids-list').innerHTML = depth.bids.map(b => {
+          const p = parseFloat(b[0]);
+          const q = parseFloat(b[1]);
+          totalBidQty += q;
+          return `
+            <div onclick="pickPrice('${formatPrice(p)}')" class="grid grid-cols-3 py-1 px-1 rounded hover:bg-emerald-950/30 cursor-pointer">
+              <span class="text-emerald-400">${formatPrice(p)}</span>
+              <span class="text-right text-zinc-300">${q >= 100 ? q.toFixed(1) : q.toFixed(4)}</span>
+              <span class="text-right text-zinc-500">${(p * q).toFixed(1)}</span>
+            </div>
+          `;
+        }).join('');
+
+        const sumQty = (totalBidQty + totalAskQty) || 1;
+        const bidPct = ((totalBidQty / sumQty) * 100).toFixed(1);
+        const askPct = (100 - parseFloat(bidPct)).toFixed(1);
+        document.getElementById('bid-ratio-txt').textContent = `${bidPct}%`;
+        document.getElementById('ask-ratio-txt').textContent = `${askPct}%`;
+        document.getElementById('bid-bar').style.width = `${bidPct}%`;
+        document.getElementById('ask-bar').style.width = `${askPct}%`;
+
+      } catch (e) {
+        console.error('Live data fetch error:', e);
       }
-      document.getElementById('bids-list').innerHTML = bidsHtml;
+    }
 
-      const bidPct = (45 + Math.random() * 15).toFixed(1);
-      const askPct = (100 - parseFloat(bidPct)).toFixed(1);
-      document.getElementById('bid-ratio-txt').textContent = `${bidPct}%`;
-      document.getElementById('ask-ratio-txt').textContent = `${askPct}%`;
-      document.getElementById('bid-bar').style.width = `${bidPct}%`;
-      document.getElementById('ask-bar').style.width = `${askPct}%`;
+    function updateBalancesUI() {
+      const sym = currentSymbol.replace('USDT', '');
+      document.querySelectorAll('.coin-sym').forEach(el => el.textContent = sym);
+      document.getElementById('nav-usdt').textContent = usdtBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('avail-usdt').textContent = usdtBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('avail-coin').textContent = (coinBalances[sym] || 0).toFixed(4);
     }
 
     function pickPrice(val) {
@@ -531,63 +611,27 @@
       calcSellUsdt();
     }
 
-    function updateHeaderAndInputs() {
-      const cfg = pairConfig[currentPair];
-      const sym = currentPair.split('/')[0];
-      document.querySelectorAll('.coin-sym').forEach(el => el.textContent = sym);
-
-      const formattedPrice = cfg.price.toFixed(cfg.dec);
-      const isUp = cfg.change >= 0;
-      const pEl = document.getElementById('last-price');
-      pEl.textContent = formattedPrice;
-      pEl.className = `text-2xl sm:text-3xl font-mono font-bold ${isUp ? 'text-emerald-400' : 'text-red-500'}`;
-
-      const midEl = document.getElementById('ob-mid-price');
-      midEl.textContent = formattedPrice;
-      midEl.className = `text-base font-mono font-bold ${isUp ? 'text-emerald-400' : 'text-red-500'}`;
-
-      const chgEl = document.getElementById('price-change');
-      chgEl.textContent = `${isUp ? '+' : ''}${cfg.change.toFixed(2)}%`;
-      chgEl.className = `text-xs font-medium ${isUp ? 'text-emerald-400' : 'text-red-500'}`;
-
-      document.getElementById('high-24h').textContent = cfg.high.toFixed(cfg.dec);
-      document.getElementById('low-24h').textContent = cfg.low.toFixed(cfg.dec);
-      document.getElementById('vol-24h').textContent = cfg.vol;
-
-      if (!document.getElementById('buy-price').value) {
-        document.getElementById('buy-price').value = formattedPrice;
-        document.getElementById('sell-price').value = formattedPrice;
-      }
-
-      document.getElementById('nav-usdt').textContent = usdtBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('avail-usdt').textContent = usdtBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('avail-coin').textContent = coinBalance.toFixed(4);
-    }
-
     function setBuyPercent(pct) {
-      const amount = +(usdtBalance * (pct / 100)).toFixed(2);
-      document.getElementById('buy-usdt').value = amount;
+      document.getElementById('buy-usdt').value = +(usdtBalance * (pct / 100)).toFixed(2);
       calcBuyQty();
     }
 
     function setSellPercent(pct) {
-      const qty = +(coinBalance * (pct / 100)).toFixed(4);
-      document.getElementById('sell-qty').value = qty;
+      const sym = currentSymbol.replace('USDT', '');
+      document.getElementById('sell-qty').value = +((coinBalances[sym] || 0) * (pct / 100)).toFixed(4);
       calcSellUsdt();
     }
 
     function calcBuyQty() {
-      const price = parseFloat(document.getElementById('buy-price').value) || pairConfig[currentPair].price;
+      const price = parseFloat(document.getElementById('buy-price').value) || lastLivePrice || 1;
       const usdt = parseFloat(document.getElementById('buy-usdt').value) || 0;
-      const netCoin = (usdt / price) * (1 - FEE_RATE);
-      document.getElementById('buy-est-coin').textContent = netCoin.toFixed(4);
+      document.getElementById('buy-est-coin').textContent = ((usdt / price) * (1 - FEE_RATE)).toFixed(6);
     }
 
     function calcSellUsdt() {
-      const price = parseFloat(document.getElementById('sell-price').value) || pairConfig[currentPair].price;
+      const price = parseFloat(document.getElementById('sell-price').value) || lastLivePrice || 1;
       const qty = parseFloat(document.getElementById('sell-qty').value) || 0;
-      const netUsdt = (qty * price) * (1 - FEE_RATE);
-      document.getElementById('sell-est-usdt').textContent = netUsdt.toFixed(2);
+      document.getElementById('sell-est-usdt').textContent = ((qty * price) * (1 - FEE_RATE)).toFixed(2);
     }
 
     function setOrderType(type) {
@@ -598,30 +642,29 @@
       document.getElementById('type-market').className = type === 'MARKET'
         ? 'px-3.5 py-1 rounded-lg text-xs font-semibold bg-red-600 text-white'
         : 'px-3.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white';
-      if (type === 'MARKET') {
-        const cur = pairConfig[currentPair].price.toFixed(pairConfig[currentPair].dec);
+      if (type === 'MARKET' && lastLivePrice) {
+        const cur = formatPrice(lastLivePrice);
         document.getElementById('buy-price').value = cur;
         document.getElementById('sell-price').value = cur;
       }
     }
 
-    function setTF(tf, btn) {
+    async function setTF(tf, btn) {
+      currentInterval = tf;
       document.querySelectorAll('.tf-btn').forEach(b => {
         b.className = 'tf-btn px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white';
       });
       btn.className = 'tf-btn px-2.5 py-1 rounded-lg bg-red-600 text-white font-medium';
-      initCandles();
-      drawCharts();
+      await fetchKlines();
     }
 
-    function changePair() {
-      currentPair = document.getElementById('pair-select').value;
+    async function changePair() {
+      currentSymbol = document.getElementById('pair-select').value;
       document.getElementById('buy-price').value = '';
       document.getElementById('sell-price').value = '';
-      initCandles();
-      updateHeaderAndInputs();
-      drawCharts();
-      renderOrderBook();
+      updateBalancesUI();
+      await fetchKlines();
+      await fetchLiveTickerAndBook();
     }
 
     function showToast(msg, ok = true) {
@@ -632,55 +675,36 @@
     }
 
     function submitOrder(side) {
-      const sym = currentPair.split('/')[0];
-      const price = parseFloat(document.getElementById(side === 'BUY' ? 'buy-price' : 'sell-price').value) || pairConfig[currentPair].price;
+      const sym = currentSymbol.replace('USDT', '');
+      const price = parseFloat(document.getElementById(side === 'BUY' ? 'buy-price' : 'sell-price').value) || lastLivePrice;
 
       if (side === 'BUY') {
         const usdt = parseFloat(document.getElementById('buy-usdt').value) || 0;
-        if (usdt <= 0 || usdt > usdtBalance) {
-          return showToast('กรุณาระบุจำนวน USDT ให้ถูกต้องและไม่เกินยอดคงเหลือ', false);
-        }
+        if (usdt <= 0 || usdt > usdtBalance) return showToast('กรุณาระบุจำนวน USDT ให้ถูกต้องและไม่เกินยอดคงเหลือ', false);
         const feeUsdt = usdt * FEE_RATE;
-        const coinGot = ((usdt - feeUsdt) / price);
+        const coinGot = (usdt - feeUsdt) / price;
         usdtBalance -= usdt;
-        coinBalance += coinGot;
-        updateHeaderAndInputs();
-        showToast(`ส่งคำสั่งซื้อ ${coinGot.toFixed(4)} ${sym} ที่ราคา ${price} สำเร็จ (หักค่าธรรมเนียม 0.35% = ${feeUsdt.toFixed(2)} USDT)`, true);
+        coinBalances[sym] = (coinBalances[sym] || 0) + coinGot;
+        updateBalancesUI();
+        showToast(`ซื้อ ${coinGot.toFixed(6)} ${sym} ที่ราคา ${formatPrice(price)} USDT สำเร็จ (หัก Fee 0.35% = ${feeUsdt.toFixed(2)} USDT)`, true);
       } else {
         const qty = parseFloat(document.getElementById('sell-qty').value) || 0;
-        if (qty <= 0 || qty > coinBalance) {
-          return showToast(`กรุณาระบุจำนวน ${sym} ให้ถูกต้องและไม่เกินยอดที่มี`, false);
-        }
+        if (qty <= 0 || qty > (coinBalances[sym] || 0)) return showToast(`กรุณาระบุจำนวน ${sym} ให้ถูกต้องและไม่เกินยอดที่มี`, false);
         const grossUsdt = qty * price;
         const feeUsdt = grossUsdt * FEE_RATE;
         const netUsdt = grossUsdt - feeUsdt;
-        coinBalance -= qty;
+        coinBalances[sym] -= qty;
         usdtBalance += netUsdt;
-        updateHeaderAndInputs();
-        showToast(`ส่งคำสั่งขาย ${qty.toFixed(4)} ${sym} ที่ราคา ${price} สำเร็จ ได้รับ ${netUsdt.toFixed(2)} USDT (หัก Fee 0.35%)`, true);
+        updateBalancesUI();
+        showToast(`ขาย ${qty.toFixed(6)} ${sym} ที่ราคา ${formatPrice(price)} USDT สำเร็จ ได้รับ ${netUsdt.toFixed(2)} USDT (หัก Fee 0.35%)`, true);
       }
     }
 
-    // จำลองออเดอร์และราคาวิ่งตลอด 24 ชม.
-    setInterval(() => {
-      const cfg = pairConfig[currentPair];
-      const delta = (Math.random() - 0.49) * 0.0025;
-      cfg.price = Math.max(0.0001, +(cfg.price * (1 + delta)).toFixed(cfg.dec));
-
-      const lastCandle = candles[candles.length - 1];
-      lastCandle.close = cfg.price;
-      lastCandle.high = Math.max(lastCandle.high, cfg.price);
-      lastCandle.low = Math.min(lastCandle.low, cfg.price);
-
-      updateHeaderAndInputs();
-      drawCharts();
-      renderOrderBook();
-    }, 2000);
-
-    initCandles();
-    updateHeaderAndInputs();
-    drawCharts();
-    renderOrderBook();
+    // เริ่มดึงราคาจริงทันทีและอัปเดตทุก 2.5 วินาที
+    updateBalancesUI();
+    fetchKlines();
+    fetchLiveTickerAndBook();
+    setInterval(fetchLiveTickerAndBook, 2500);
   </script>
 </body>
 </html>
