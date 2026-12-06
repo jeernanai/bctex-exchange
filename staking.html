@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCTEX exchange - Staking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      background: #070709;
+      color: #f9fafb;
+    }
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 7, 9, 0.96);
+      border-bottom: 1px solid rgba(127, 29, 29, 0.45);
+    }
+    .hdr-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .brand-main {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .brand-main span { color: #DC2626; }
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f87171;
+      margin-top: 2px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      text-decoration: none;
+      color: #d1d5db;
+      font-size: 12px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .nav a.active { color: #ef4444; font-weight: 700; }
+    .lang-box {
+      display: flex;
+      align-items: center;
+      background: #12090b;
+      border: 1px solid rgba(127, 29, 29, 0.6);
+      border-radius: 8px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #d1d5db;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #DC2626; color: #ffffff; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 12px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: #11080a;
+      border: 1px solid rgba(127, 29, 29, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .muted { color: #9ca3af; font-size: 12px; }
+    .big-num { font-size: 30px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+    .apr-tag { color: #34d399; font-weight: 700; font-size: 13px; }
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .pool-card {
+      background: #0b0506;
+      border: 1px solid rgba(127, 29, 29, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .coin-left { display: flex; align-items: center; gap: 10px; }
+    .coin-sym { font-size: 15px; font-weight: 800; color: #fff; }
+    .coin-name { font-size: 11px; color: #9ca3af; }
+    .apr-box { text-align: right; }
+    .apr-val { font-size: 18px; font-weight: 800; color: #34d399; font-variant-numeric: tabular-nums; }
+    .apr-lbl { font-size: 10px; color: #9ca3af; }
+    .term-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .term-btn {
+      border: 1px solid rgba(127, 29, 29, 0.6);
+      background: #160a0c;
+      color: #d1d5db;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .term-btn.active {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #fff;
+    }
+    .btn {
+      border: 1px solid rgba(127, 29, 29, 0.65);
+      background: #190b0e;
+      color: #f3f4f6;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-red { background: #DC2626; border-color: #DC2626; color: #fff; }
+    .modal-box {
+      display: none;
+      background: #090405;
+      border: 1px solid rgba(220, 38, 38, 0.6);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .modal-box.show { display: block; }
+    .input {
+      width: 100%;
+      background: #11080a;
+      color: #fff;
+      border: 1px solid rgba(127, 29, 29, 0.65);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      margin: 6px 0 10px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #d1d5db;
+      padding: 4px 0;
+    }
+    .pos-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(127, 29, 29, 0.25);
+    }
+    .pos-item:last-child { border-bottom: 0; }
+    .mini-btn {
+      border: 1px solid rgba(127, 29, 29, 0.65);
+      background: #190a0d;
+      color: #f3f4f6;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-main">BC<span>TEX</span></span>
+        <span class="brand-sub">exchange</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html" id="nav-home">หน้าแรก</a>
+        <a href="trade.html" id="nav-trade">กระดานเทรด</a>
+        <a href="wallet.html" id="nav-wallet">กระเป๋าเงิน</a>
+        <a href="staking.html" id="nav-stake" class="active">สเตกกิ้ง</a>
+      </nav>
+
+      <div class="lang-box">
+        <button type="button" id="btn-th" class="lang-btn active" onclick="setLang('th')">TH</button>
+        <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="hero-grid">
+        <div>
+          <div class="muted" id="lbl-staked-total">มูลค่าที่กำลัง Stake ทั้งหมด</div>
+          <div style="margin-top:4px;">
+            <span id="total-staked" class="big-num">0.00</span>
+            <span style="color:#ef4444;font-weight:700;margin-left:6px;">USDT</span>
+          </div>
+          <div class="muted" style="margin-top:6px;">
+            <span id="lbl-est-earn">ผลตอบแทนสะสมโดยประมาณ</span>:
+            <span id="total-reward" class="apr-tag">+0.0000 USDT</span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="muted" id="lbl-max-apr">ผลตอบแทนสูงสุดต่อปี</div>
+          <div style="font-size:26px;font-weight:800;color:#34d399;">18.50% APR</div>
+        </div>
+      </div>
+
+      <div class="modal-box" id="stake-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong id="modal-title" style="font-size:15px;">Stake เหรียญ</strong>
+          <button type="button" onclick="closeStakeBox()" style="background:transparent;border:0;color:#9ca3af;cursor:pointer;font-size:14px;">✕</button>
+        </div>
+        <div class="muted" id="lbl-amount">จำนวนเหรียญที่ต้องการ Stake</div>
+        <input id="stake-amt" type="number" step="any" min="0.0001" class="input" placeholder="0.00" oninput="calcPreview()" />
+        <div class="summary-line">
+          <span id="lbl-term-sel">ระยะเวลาฝากออม</span>
+          <strong id="prev-term">30 วัน</strong>
+        </div>
+        <div class="summary-line">
+          <span id="lbl-apr-sel">อัตราผลตอบแทน (APR)</span>
+          <strong id="prev-apr" style="color:#34d399;">12.00%</strong>
+        </div>
+        <div class="summary-line">
+          <span id="lbl-reward-est">ดอกเบี้ยที่คาดว่าจะได้รับ</span>
+          <strong id="prev-reward" style="color:#34d399;">0.0000</strong>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-red" id="btn-confirm-stake" onclick="confirmStake()">ยืนยันการ Stake</button>
+        </div>
+        <div id="stake-msg" style="margin-top:8px;font-size:12px;color:#34d399;"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h1 style="margin:0 0 12px;font-size:18px;font-weight:700;" id="pool-heading">แพ็กเกจ Staking แนะนำ</h1>
+      <div class="pool-grid" id="pool-list"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:700;" id="my-pos-heading">รายการที่กำลัง Stake ของฉัน</h2>
+      <div id="my-positions"><div class="muted" id="no-pos">ยังไม่มีรายการ Stake</div></div>
+    </section>
+  </main>
+
+  <script>
+    const POOLS = [
+      { sym: 'USDT', name: 'TetherUS', col: '#16a34a', price: 1, rates: { 0: 6.5, 30: 10.0, 60: 12.5, 90: 15.0 } },
+      { sym: 'ETH', name: 'Ethereum', col: '#6366f1', price: 3200, rates: { 0: 4.2, 30: 6.8, 60: 8.5, 90: 10.5 } },
+      { sym: 'BNB', name: 'BNB', col: '#eab308', price: 620, rates: { 0: 5.0, 30: 7.5, 60: 9.8, 90: 12.0 } },
+      { sym: 'SOL', name: 'Solana', col: '#10b981', price: 185, rates: { 0: 6.8, 30: 9.5, 60: 11.8, 90: 14.2 } },
+      { sym: 'ADA', name: 'Cardano', col: '#3b82f6', price: 0.75, rates: { 0: 5.5, 30: 8.2, 60: 10.5, 90: 13.0 } },
+      { sym: 'DOT', name: 'Polkadot', col: '#ec4899', price: 7.8, rates: { 0: 8.5, 30: 12.5, 60: 15.5, 90: 18.5 } },
+      { sym: 'AVAX', name: 'Avalanche', col: '#e11d48', price: 38, rates: { 0: 6.2, 30: 9.0, 60: 11.5, 90: 14.0 } },
+      { sym: 'TON', name: 'Toncoin', col: '#0ea5e9', price: 5.6, rates: { 0: 7.0, 30: 10.2, 60: 13.0, 90: 16.0 } }
+    ];
+
+    let curLang = localStorage.getItem('bctex_lang') || 'th';
+    let selectedTerms = {};
+    POOLS.forEach(p => selectedTerms[p.sym] = 30);
+
+    let activePool = null;
+    let positions = [];
+
+    function badgeSvg(p) {
+      return '<svg width="36" height="36" viewBox="0 0 36 36" style="flex-shrink:0;border-radius:999px;"><circle cx="18" cy="18" r="17" fill="' + p.col + '33" stroke="' + p.col + '" stroke-width="1.5"/><text x="18" y="21" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="800" font-family="Prompt,sans-serif">' + p.sym + '</text></svg>';
+    }
+
+    function termLabel(days) {
+      if (days === 0) return curLang === 'th' ? 'ยืดหยุ่น' : 'Flexible';
+      return days + (curLang === 'th' ? ' วัน' : ' Days');
+    }
+
+    function pickTerm(sym, days) {
+      selectedTerms[sym] = days;
+      renderPools();
+      if (activePool && activePool.sym === sym) calcPreview();
+    }
+
+    function openStakeBox(sym) {
+      activePool = POOLS.find(p => p.sym === sym);
+      if (!activePool) return;
+      document.getElementById('stake-box').classList.add('show');
+      document.getElementById('stake-msg').textContent = '';
+      document.getElementById('stake-amt').value = '';
+      document.getElementById('modal-title').textContent = (curLang === 'th' ? 'Stake เหรียญ ' : 'Stake ') + activePool.sym;
+      calcPreview();
+    }
+
+    function closeStakeBox() {
+      document.getElementById('stake-box').classList.remove('show');
+      activePool = null;
+    }
+
+    function calcPreview() {
+      if (!activePool) return;
+      const days = selectedTerms[activePool.sym];
+      const apr = activePool.rates[days];
+      const amt = parseFloat(document.getElementById('stake-amt').value) || 0;
+      const calcDays = days === 0 ? 30 : days;
+      const est = amt * (apr / 100) * (calcDays / 365);
+
+      document.getElementById('prev-term').textContent = termLabel(days);
+      document.getElementById('prev-apr').textContent = apr.toFixed(2) + '%';
+      document.getElementById('prev-reward').textContent = est.toFixed(4) + ' ' + activePool.sym;
+    }
+
+    function confirmStake() {
+      if (!activePool) return;
+      const amt = parseFloat(document.getElementById('stake-amt').value) || 0;
+      if (amt <= 0) {
+        document.getElementById('stake-msg').textContent = curLang === 'th' ? 'กรุณากรอกจำนวนเหรียญ' : 'Please enter amount';
+        return;
+      }
+      const days = selectedTerms[activePool.sym];
+      const apr = activePool.rates[days];
+      const calcDays = days === 0 ? 30 : days;
+      const reward = amt * (apr / 100) * (calcDays / 365);
+
+      positions.unshift({
+        id: Date.now(),
+        sym: activePool.sym,
+        amt: amt,
+        days: days,
+        apr: apr,
+        reward: reward,
+        price: activePool.price
+      });
+
+      document.getElementById('stake-amt').value = '';
+      document.getElementById('stake-msg').textContent = (curLang === 'th' ? 'Stake สำเร็จ ' : 'Staked ') + amt + ' ' + activePool.sym;
+      renderPositions();
+    }
+
+    function unstake(id) {
+      positions = positions.filter(x => x.id !== id);
+      renderPositions();
+    }
+
+    function renderPools() {
+      const isTh = curLang === 'th';
+      document.getElementById('pool-list').innerHTML = POOLS.map(p => {
+        const curTerm = selectedTerms[p.sym];
+        const curApr = p.rates[curTerm];
+        const terms = [0, 30, 60, 90].map(d =>
+          '<button type="button" class="term-btn ' + (curTerm === d ? 'active' : '') + '" onclick="pickTerm(\'' + p.sym + '\',' + d + ')">' + termLabel(d) + '</button>'
+        ).join('');
+
+        return (
+          '<div class="pool-card">' +
+            '<div class="pool-top">' +
+              '<div class="coin-left">' +
+                badgeSvg(p) +
+                '<div>' +
+                  '<div class="coin-sym">' + p.sym + '</div>' +
+                  '<div class="coin-name">' + p.name + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="apr-box">' +
+                '<div class="apr-val">' + curApr.toFixed(2) + '%</div>' +
+                '<div class="apr-lbl">Est. APR</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="term-row">' + terms + '</div>' +
+            '<button type="button" class="btn btn-red" onclick="openStakeBox(\'' + p.sym + '\')">' + (isTh ? 'เริ่ม Stake' : 'Stake Now') + '</button>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderPositions() {
+      const isTh = curLang === 'th';
+      let sumUsdt = 0;
+      let sumRewUsdt = 0;
+      positions.forEach(x => {
+        sumUsdt += x.amt * x.price;
+        sumRewUsdt += x.reward * x.price;
+      });
+      document.getElementById('total-staked').textContent = sumUsdt.toFixed(2);
+      document.getElementById('total-reward').textContent = '+' + sumRewUsdt.toFixed(4) + ' USDT';
+
+      const box = document.getElementById('my-positions');
+      if (!positions.length) {
+        box.innerHTML = '<div class="muted">' + (isTh ? 'ยังไม่มีรายการ Stake' : 'No active staking positions') + '</div>';
+        return;
+      }
+      box.innerHTML = positions.map(x =>
+        '<div class="pos-item">' +
+          '<div>' +
+            '<strong style="font-size:14px;color:#fff;">' + x.amt.toFixed(4) + ' ' + x.sym + '</strong>' +
+            '<div class="muted">' + termLabel(x.days) + ' · APR ' + x.apr.toFixed(2) + '%</div>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+            '<div style="text-align:right;">' +
+              '<div style="font-size:12px;color:#34d399;font-weight:700;">+' + x.reward.toFixed(4) + ' ' + x.sym + '</div>' +
+              '<div class="muted">' + (isTh ? 'ดอกเบี้ยคาดการณ์' : 'Est. Reward') + '</div>' +
+            '</div>' +
+            '<button type="button" class="mini-btn" onclick="unstake(' + x.id + ')">' + (isTh ? 'ถอนคืน' : 'Redeem') + '</button>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function setLang(l) {
+      curLang = l;
+      localStorage.setItem('bctex_lang', l);
+      applyLang();
+    }
+
+    function applyLang() {
+      const isTh = curLang === 'th';
+      document.documentElement.lang = curLang;
+      document.getElementById('btn-th').className = isTh ? 'lang-btn active' : 'lang-btn';
+      document.getElementById('btn-en').className = !isTh ? 'lang-btn active' : 'lang-btn';
+      document.getElementById('nav-home').textContent = isTh ? 'หน้าแรก' : 'Home';
+      document.getElementById('nav-trade').textContent = isTh ? 'กระดานเทรด' : 'Spot Trade';
+      document.getElementById('nav-wallet').textContent = isTh ? 'กระเป๋าเงิน' : 'Wallet';
+      document.getElementById('nav-stake').textContent = isTh ? 'สเตกกิ้ง' : 'Staking';
+      document.getElementById('lbl-staked-total').textContent = isTh ? 'มูลค่าที่กำลัง Stake ทั้งหมด' : 'Total Staked Value';
+      document.getElementById('lbl-est-earn').textContent = isTh ? 'ผลตอบแทนสะสมโดยประมาณ' : 'Est. Cumulative Yield';
+      document.getElementById('lbl-max-apr').textContent = isTh ? 'ผลตอบแทนสูงสุดต่อปี' : 'Max Annual Yield';
+      document.getElementById('pool-heading').textContent = isTh ? 'แพ็กเกจ Staking แนะนำ' : 'Featured Staking Pools';
+      document.getElementById('my-pos-heading').textContent = isTh ? 'รายการที่กำลัง Stake ของฉัน' : 'My Active Positions';
+      document.getElementById('lbl-amount').textContent = isTh ? 'จำนวนเหรียญที่ต้องการ Stake' : 'Amount to Stake';
+      document.getElementById('lbl-term-sel').textContent = isTh ? 'ระยะเวลาฝากออม' : 'Duration';
+      document.getElementById('lbl-apr-sel').textContent = isTh ? 'อัตราผลตอบแทน (APR)' : 'Est. APR';
+      document.getElementById('lbl-reward-est').textContent = isTh ? 'ดอกเบี้ยที่คาดว่าจะได้รับ' : 'Estimated Return';
+      document.getElementById('btn-confirm-stake').textContent = isTh ? 'ยืนยันการ Stake' : 'Confirm Stake';
+      renderPools();
+      renderPositions();
+      if (activePool) calcPreview();
+    }
+
+    async function syncLivePrices() {
+      try {
+        const res = await fetch('https://api.binance.com/api/v3/ticker/price');
+        if (!res.ok) return;
+        const data = await res.json();
+        const map = new Map(data.map(item => [item.symbol, parseFloat(item.price)]));
+        POOLS.forEach(p => {
+          if (p.sym !== 'USDT') {
+            const live = map.get(p.sym + 'USDT');
+            if (Number.isFinite(live)) p.price = live;
+          }
+        });
+        renderPositions();
+      } catch (_) {}
+    }
+
+    applyLang();
+    syncLivePrices();
+    setInterval(syncLivePrices, 10000);
+  </script>
+</body>
+</html>
