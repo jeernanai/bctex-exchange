@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BCTEX exchange | กระดานเทรดสินทรัพย์ดิจิทัล</title>
+  <title>กระเป๋าเงิน | BCTEX exchange</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -28,120 +28,155 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="index.html" class="text-red-500 font-medium">หน้าแรก</a>
+        <a href="index.html" class="text-zinc-300 hover:text-red-400 transition">หน้าแรก</a>
         <a href="trade.html" class="text-zinc-300 hover:text-red-400 transition">กระดานเทรด Spot</a>
-        <a href="wallet.html" class="text-zinc-300 hover:text-red-400 transition">กระเป๋าเงิน</a>
+        <a href="wallet.html" class="text-red-500 font-medium">กระเป๋าเงิน</a>
       </nav>
 
       <div class="flex items-center gap-2">
         <a href="trade.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm bg-zinc-900 border border-zinc-800 text-zinc-200 hover:border-red-600/50 transition">
-          เริ่มเทรด
+          กระดานเทรด
         </a>
         <a href="register.html" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-red-600 hover:bg-red-700 text-white transition">
-          สมัคร/ล็อกอิน
+          บัญชีผู้ใช้
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
 
-    <!-- ส่วนหัวต้อนรับ -->
-    <section class="luxury-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="space-y-3 max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/50 border border-red-700/40 text-xs text-red-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          เชื่อมต่อราคาจริง Binance Global • ค่าธรรมเนียม 0.35%
+    <!-- สรุปมูลค่าพอร์ต -->
+    <section class="luxury-card rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <div class="text-xs text-zinc-400">มูลค่าสินทรัพย์โดยประมาณ (Spot Wallet)</div>
+        <div class="flex items-baseline gap-2">
+          <span id="total-usdt" class="text-3xl sm:text-4xl font-mono font-bold text-white">0.00</span>
+          <span class="text-sm font-mono text-zinc-400">USDT</span>
         </div>
-        <h1 class="text-2xl sm:text-4xl font-bold leading-tight text-white">
-          ซื้อขาย 20 เหรียญหลักเรียลไทม์บน <span class="text-red-500">BCTEX exchange</span>
-        </h1>
-        <p class="text-sm sm:text-base text-zinc-400">
-          ดูราคาตลาดสด กราฟแท่งเทียน และส่งคำสั่งซื้อขายได้ทันที พร้อมระบบสภาพคล่องฝั่งหลังบ้านที่ทำงานต่อเนื่อง 24 ชั่วโมง
-        </p>
-        <div class="pt-2 flex flex-wrap gap-3">
-          <a href="trade.html" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
-            ไปที่กระดานเทรด Spot
-          </a>
-          <a href="wallet.html" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 text-sm font-medium transition">
-            ตรวจสอบกระเป๋าเงิน
-          </a>
-        </div>
+        <div class="text-xs text-emerald-400 font-mono">● คำนวณจากราคาตลาดสด Binance Global</div>
       </div>
 
-      <div class="w-full md:w-72 bg-zinc-950/80 border border-red-900/40 rounded-2xl p-4 space-y-2">
-        <div class="text-xs text-zinc-400">คู่เทรดหลักเริ่มต้น</div>
-        <div class="text-xl font-bold text-white">BTC / USDT</div>
-        <div id="hero-btc-price" class="text-2xl font-mono font-bold text-emerald-400">--</div>
-        <div id="hero-btc-change" class="text-xs font-mono text-emerald-400">--%</div>
+      <div class="flex flex-wrap gap-3 w-full md:w-auto">
+        <button onclick="openActionModal('deposit', 'USDT')" class="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition">
+          ฝากเงิน (Deposit)
+        </button>
+        <button onclick="openActionModal('withdraw', 'USDT')" class="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 text-sm font-medium transition">
+          ถอนเงิน (Withdraw)
+        </button>
       </div>
     </section>
 
-    <!-- ตารางราคาสด 20 เหรียญหลักจาก Binance Global -->
+    <!-- ตารางสินทรัพย์ในกระเป๋า (USDT + 20 เหรียญหลัก) -->
     <section class="luxury-card rounded-2xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">ตลาดสปอต 20 เหรียญหลัก (Live Binance)</h2>
-          <p class="text-xs text-zinc-400">อัปเดตราคาจริงทุก 3 วินาที กดที่เหรียญเพื่อเปิดหน้าเทรดทันที</p>
+          <h1 class="text-lg sm:text-xl font-bold text-white">ยอดคงเหลือสินทรัพย์ (20 เหรียญหลัก + USDT)</h1>
+          <p class="text-xs text-zinc-400">เลือกเหรียญเพื่อฝาก ถอน หรือกดไปที่หน้าเทรดได้ทันที</p>
         </div>
-        <span class="text-xs font-mono text-emerald-400">● Binance Global API</span>
+        <input id="search-coin" type="text" placeholder="ค้นหาเหรียญ เช่น BTC, ETH..."
+          class="bg-zinc-950 border border-zinc-800 focus:border-red-600 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white outline-none w-full sm:w-64" />
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-zinc-800 text-zinc-400">
-              <th class="py-3 px-2">#</th>
-              <th class="py-3 px-2">คู่เหรียญ</th>
+              <th class="py-3 px-2">เหรียญ</th>
               <th class="py-3 px-2 text-right">ราคาล่าสุด (USDT)</th>
-              <th class="py-3 px-2 text-right">24h เปลี่ยนแปลง</th>
-              <th class="py-3 px-2 text-right">24h สูงสุด</th>
-              <th class="py-3 px-2 text-right">24h ต่ำสุด</th>
-              <th class="py-3 px-2 text-right">ซื้อขาย</th>
+              <th class="py-3 px-2 text-right">ยอดคงเหลือ</th>
+              <th class="py-3 px-2 text-right">มูลค่า (USDT)</th>
+              <th class="py-3 px-2 text-right">จัดการ</th>
             </tr>
           </thead>
-          <tbody id="market-rows" class="divide-y divide-zinc-900 font-mono"></tbody>
+          <tbody id="wallet-rows" class="divide-y divide-zinc-900 font-mono"></tbody>
         </table>
       </div>
     </section>
 
   </main>
 
+  <!-- Modal ฝาก / ถอน -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="luxury-card rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-bold text-white">ฝากสินทรัพย์</h3>
+        <button onclick="closeActionModal()" class="text-zinc-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="text-xs text-zinc-400">เลือกเหรียญ</label>
+          <select id="modal-coin" class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none"></select>
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400">เครือข่าย (Network)</label>
+          <select class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none">
+            <option>BNB Smart Chain (BEP20)</option>
+            <option>TRON (TRC20)</option>
+            <option>Ethereum (ERC20)</option>
+            <option>Bitcoin / Native Network</option>
+          </select>
+        </div>
+        <div id="deposit-box" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-1">
+          <div class="text-xs text-zinc-400">ที่อยู่กระเป๋าสำหรับรับโอน (Wallet Address)</div>
+          <div class="font-mono text-xs text-red-400 break-all select-all">0x71C984A0B29F4E812C90D3B4419E82A10F88BCTEX</div>
+        </div>
+        <div id="withdraw-box" class="hidden space-y-2">
+          <div>
+            <label class="text-xs text-zinc-400">ที่อยู่กระเป๋าปลายทาง</label>
+            <input type="text" placeholder="วาง Wallet Address ปลายทาง" class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+          <div>
+            <label class="text-xs text-zinc-400">จำนวนที่ต้องการถอน</label>
+            <input type="number" placeholder="0.00" class="mt-1 w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeActionModal()" class="px-4 py-2 rounded-xl bg-zinc-900 text-zinc-300 text-xs">ปิดหน้าต่าง</button>
+        <button onclick="closeActionModal()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">ยืนยันรายการ</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="border-t border-zinc-900 bg-[#09090B] py-4 px-4">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
-      <div>&copy; 2026 BCTEX exchange • เชื่อมต่อราคาจริง Binance Global (Fee 0.35%)</div>
+      <div>&copy; 2026 BCTEX exchange • ระบบกระเป๋าเงินดิจิทัล</div>
       <div class="flex items-center gap-5">
-        <a href="index.html" class="text-red-500 font-medium">หน้าแรก</a>
+        <a href="index.html" class="hover:text-zinc-300">หน้าแรก</a>
         <a href="trade.html" class="hover:text-zinc-300">กระดานเทรด</a>
         <a href="register.html" class="hover:text-zinc-300">สมัครสมาชิก</a>
-        <a href="wallet.html" class="hover:text-zinc-300">กระเป๋าเงิน</a>
+        <a href="wallet.html" class="text-red-500 font-medium">กระเป๋าเงิน</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const TOP_20_PAIRS = [
-      { symbol: 'BTCUSDT', name: 'Bitcoin', base: 'BTC' },
-      { symbol: 'ETHUSDT', name: 'Ethereum', base: 'ETH' },
-      { symbol: 'BNBUSDT', name: 'BNB', base: 'BNB' },
-      { symbol: 'SOLUSDT', name: 'Solana', base: 'SOL' },
-      { symbol: 'XRPUSDT', name: 'Ripple', base: 'XRP' },
-      { symbol: 'DOGEUSDT', name: 'Dogecoin', base: 'DOGE' },
-      { symbol: 'ADAUSDT', name: 'Cardano', base: 'ADA' },
-      { symbol: 'TRXUSDT', name: 'TRON', base: 'TRX' },
-      { symbol: 'AVAXUSDT', name: 'Avalanche', base: 'AVAX' },
-      { symbol: 'TONUSDT', name: 'Toncoin', base: 'TON' },
-      { symbol: 'SHIBUSDT', name: 'Shiba Inu', base: 'SHIB' },
-      { symbol: 'DOTUSDT', name: 'Polkadot', base: 'DOT' },
-      { symbol: 'LINKUSDT', name: 'Chainlink', base: 'LINK' },
-      { symbol: 'BCHUSDT', name: 'Bitcoin Cash', base: 'BCH' },
-      { symbol: 'NEARUSDT', name: 'NEAR', base: 'NEAR' },
-      { symbol: 'LTCUSDT', name: 'Litecoin', base: 'LTC' },
-      { symbol: 'UNIUSDT', name: 'Uniswap', base: 'UNI' },
-      { symbol: 'APTUSDT', name: 'Aptos', base: 'APT' },
-      { symbol: 'SUIUSDT', name: 'Sui', base: 'SUI' },
-      { symbol: 'PEPEUSDT', name: 'Pepe', base: 'PEPE' }
+    const WALLET_COINS = [
+      { base: 'USDT', name: 'TetherUS', symbol: null, balance: 0 },
+      { base: 'BTC', name: 'Bitcoin', symbol: 'BTCUSDT', balance: 0 },
+      { base: 'ETH', name: 'Ethereum', symbol: 'ETHUSDT', balance: 0 },
+      { base: 'BNB', name: 'BNB', symbol: 'BNBUSDT', balance: 0 },
+      { base: 'SOL', name: 'Solana', symbol: 'SOLUSDT', balance: 0 },
+      { base: 'XRP', name: 'Ripple', symbol: 'XRPUSDT', balance: 0 },
+      { base: 'DOGE', name: 'Dogecoin', symbol: 'DOGEUSDT', balance: 0 },
+      { base: 'ADA', name: 'Cardano', symbol: 'ADAUSDT', balance: 0 },
+      { base: 'TRX', name: 'TRON', symbol: 'TRXUSDT', balance: 0 },
+      { base: 'AVAX', name: 'Avalanche', symbol: 'AVAXUSDT', balance: 0 },
+      { base: 'TON', name: 'Toncoin', symbol: 'TONUSDT', balance: 0 },
+      { base: 'SHIB', name: 'Shiba Inu', symbol: 'SHIBUSDT', balance: 0 },
+      { base: 'DOT', name: 'Polkadot', symbol: 'DOTUSDT', balance: 0 },
+      { base: 'LINK', name: 'Chainlink', symbol: 'LINKUSDT', balance: 0 },
+      { base: 'BCH', name: 'Bitcoin Cash', symbol: 'BCHUSDT', balance: 0 },
+      { base: 'NEAR', name: 'NEAR', symbol: 'NEARUSDT', balance: 0 },
+      { base: 'LTC', name: 'Litecoin', symbol: 'LTCUSDT', balance: 0 },
+      { base: 'UNI', name: 'Uniswap', symbol: 'UNIUSDT', balance: 0 },
+      { base: 'APT', name: 'Aptos', symbol: 'APTUSDT', balance: 0 },
+      { base: 'SUI', name: 'Sui', symbol: 'SUIUSDT', balance: 0 },
+      { base: 'PEPE', name: 'Pepe', symbol: 'PEPEUSDT', balance: 0 }
     ];
+
+    let livePrices = { USDT: 1 };
 
     function fmtPrice(v) {
       const n = parseFloat(v);
@@ -151,56 +186,69 @@
       return n.toFixed(8);
     }
 
-    async function loadMarketTable() {
-      try {
-        const res = await fetch('https://api.binance.com/api/v3/ticker/24hr');
-        const allTickers = await res.json();
-        const map = {};
-        allTickers.forEach(t => { map[t.symbol] = t; });
+    function renderWallet() {
+      const kw = document.getElementById('search-coin').value.trim().toLowerCase();
+      let total = 0;
 
-        const btc = map['BTCUSDT'];
-        if (btc) {
-          const p = parseFloat(btc.lastPrice);
-          const chg = parseFloat(btc.priceChangePercent);
-          const up = chg >= 0;
-          const pEl = document.getElementById('hero-btc-price');
-          const cEl = document.getElementById('hero-btc-change');
-          pEl.textContent = fmtPrice(p) + ' USDT';
-          pEl.className = `text-2xl font-mono font-bold ${up ? 'text-emerald-400' : 'text-red-500'}`;
-          cEl.textContent = `${up ? '+' : ''}${chg.toFixed(2)}% (24h)`;
-          cEl.className = `text-xs font-mono ${up ? 'text-emerald-400' : 'text-red-500'}`;
-        }
-
-        const tbody = document.getElementById('market-rows');
-        tbody.innerHTML = TOP_20_PAIRS.map((coin, idx) => {
-          const t = map[coin.symbol];
-          if (!t) return '';
-          const pct = parseFloat(t.priceChangePercent);
-          const up = pct >= 0;
+      const rows = WALLET_COINS
+        .filter(c => c.base.toLowerCase().includes(kw) || c.name.toLowerCase().includes(kw))
+        .map(c => {
+          const price = c.base === 'USDT' ? 1 : (livePrices[c.symbol] || 0);
+          const val = c.balance * price;
+          total += val;
           return `
-            <tr onclick="location.href='trade.html'" class="hover:bg-red-950/20 cursor-pointer transition">
-              <td class="py-3 px-2 text-zinc-500">${idx + 1}</td>
+            <tr class="hover:bg-red-950/20 transition">
               <td class="py-3 px-2 font-sans">
-                <div class="font-bold text-white">${coin.base}/USDT</div>
-                <div class="text-xs text-zinc-400">${coin.name}</div>
+                <div class="font-bold text-white">${c.base}</div>
+                <div class="text-xs text-zinc-400">${c.name}</div>
               </td>
-              <td class="py-3 px-2 text-right font-bold ${up ? 'text-emerald-400' : 'text-red-500'}">${fmtPrice(t.lastPrice)}</td>
-              <td class="py-3 px-2 text-right ${up ? 'text-emerald-400' : 'text-red-500'}">${up ? '+' : ''}${pct.toFixed(2)}%</td>
-              <td class="py-3 px-2 text-right text-zinc-300">${fmtPrice(t.highPrice)}</td>
-              <td class="py-3 px-2 text-right text-zinc-300">${fmtPrice(t.lowPrice)}</td>
-              <td class="py-3 px-2 text-right font-sans">
-                <a href="trade.html" class="inline-block px-3 py-1 rounded-lg bg-red-600/90 hover:bg-red-600 text-white text-xs font-medium">เทรด</a>
+              <td class="py-3 px-2 text-right text-zinc-200">${price ? fmtPrice(price) : '--'}</td>
+              <td class="py-3 px-2 text-right text-white">${c.balance.toFixed(4)}</td>
+              <td class="py-3 px-2 text-right text-zinc-300">${val.toFixed(2)}</td>
+              <td class="py-3 px-2 text-right font-sans space-x-1">
+                <button onclick="openActionModal('deposit','${c.base}')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200">ฝาก</button>
+                <button onclick="openActionModal('withdraw','${c.base}')" class="px-2.5 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200">ถอน</button>
+                ${c.base !== 'USDT' ? `<a href="trade.html" class="inline-block px-2.5 py-1 rounded bg-red-600/90 hover:bg-red-600 text-xs text-white">เทรด</a>` : ''}
               </td>
             </tr>
           `;
         }).join('');
-      } catch (err) {
-        console.error('Market load error:', err);
+
+      document.getElementById('wallet-rows').innerHTML = rows;
+      document.getElementById('total-usdt').textContent = total.toFixed(2);
+    }
+
+    async function fetchPrices() {
+      try {
+        const res = await fetch('https://api.binance.com/api/v3/ticker/price');
+        const list = await res.json();
+        list.forEach(item => { livePrices[item.symbol] = parseFloat(item.price); });
+        renderWallet();
+      } catch (e) {
+        renderWallet();
       }
     }
 
-    loadMarketTable();
-    setInterval(loadMarketTable, 3000);
+    function openActionModal(type, coin) {
+      const modal = document.getElementById('action-modal');
+      const select = document.getElementById('modal-coin');
+      select.innerHTML = WALLET_COINS.map(c => `<option value="${c.base}" ${c.base === coin ? 'selected' : ''}>${c.base} - ${c.name}</option>`).join('');
+      document.getElementById('modal-title').textContent = type === 'deposit' ? 'ฝากสินทรัพย์ (Deposit)' : 'ถอนสินทรัพย์ (Withdraw)';
+      document.getElementById('deposit-box').classList.toggle('hidden', type !== 'deposit');
+      document.getElementById('withdraw-box').classList.toggle('hidden', type !== 'withdraw');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeActionModal() {
+      const modal = document.getElementById('action-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('search-coin').addEventListener('input', renderWallet);
+    fetchPrices();
+    setInterval(fetchPrices, 4000);
   </script>
 </body>
 </html>
